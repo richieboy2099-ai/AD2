@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artificial Dynamics — IA de frontera, resultados medibles</title>
+  <meta name="description" content="Laboratorio latinoamericano de inteligencia artificial para retail, ventas de campo, logística y talento. Operamos en México y Brasil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@200;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/ecosistema.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <a class="logo" href="#inicio" aria-label="Artificial Dynamics, inicio"><img src="assets/ad-logo.png" alt="Artificial Dynamics"></a>
+    <nav class="nav-desktop" aria-label="Principal">
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-soluciones">
+          Soluciones
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-drop" id="menu-soluciones">
+          <a class="nav-drop__item" href="#soluciones"><img src="assets/gosharp.png" alt=""><span><strong>GoSharp</strong><small>Toda tu operación de ventas en una vista, con decisiones guiadas por IA.</small></span></a>
+          <a class="nav-drop__item" href="#soluciones"><img src="assets/kvanto.png" alt=""><span><strong>Kvanto</strong><small>Tu fuerza de campo y el punto de venta, monitoreados en tiempo real.</small></span></a>
+          <a class="nav-drop__item" href="#soluciones"><img src="assets/radyus.png" alt=""><span><strong>Radyus</strong><small>Rutas y entregas bajo control, de la base al punto final.</small></span></a>
+          <a class="nav-drop__item" href="#soluciones"><img src="assets/viz.png" alt=""><span><strong>VIZ</strong><small>El comportamiento del shopper en tienda, analizado en tiempo real.</small></span></a>
+          <a class="nav-drop__item" href="#soluciones"><img src="assets/ctrl.png" alt=""><span><strong>CTRL+</strong><small>Gestión de personal de promotoría, rápida y verificada.</small></span></a>
+          <a class="nav-drop__all" href="#soluciones">Ver todas las soluciones <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-industrias">
+          Industrias
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-drop nav-drop--narrow" id="menu-industrias">
+          <a class="nav-drop__item" href="#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg></span><span><strong>Retail y Trade</strong><small>Ejecución en tienda y anaquel.</small></span></a>
+          <a class="nav-drop__item" href="#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5zM7 17a2 2 0 104 0M17 17a2 2 0 104 0"></path></svg></span><span><strong>Logística y distribución</strong><small>Rutas, andenes y última milla.</small></span></a>
+          <a class="nav-drop__item" href="#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span><span><strong>Ciudades y espacios públicos</strong><small>Flujo y operación urbana.</small></span></a>
+          <a class="nav-drop__item" href="#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg></span><span><strong>Talento y promotoría</strong><small>Equipos de campo medibles.</small></span></a>
+          <a class="nav-drop__all" href="#industrias">Ver todas las industrias <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="nav-text" href="#casos">Casos</a>
+      <a class="nav-text" href="#quienes">Nosotros</a>
+      <a class="nav-text" href="#insights">Insights</a>
+      <a class="nav-text" href="#cierre" data-open-contact>Contacto</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang" role="group" aria-label="Idioma">
+        <a href="#inicio" lang="es-MX" class="is-active" aria-current="true">ES</a>
+        <span class="lang__soon" lang="pt-BR" title="Portugués próximamente">PT</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="nav-panel" class="nav-panel" hidden>
+    <div class="nav-panel__bar">
+      <span class="logo"><img src="assets/ad-logo.png" alt="Artificial Dynamics"></span>
+      <button class="nav-close" type="button" data-close-menu aria-label="Cerrar menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <details class="nav-acc" open>
+      <summary>Soluciones <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <a href="#soluciones">GoSharp</a>
+      <a href="#soluciones">Kvanto</a>
+      <a href="#soluciones">Radyus</a>
+      <a href="#soluciones">VIZ</a>
+      <a href="#soluciones">CTRL+</a>
+    </details>
+    <details class="nav-acc">
+      <summary>Industrias <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <a href="#industrias">Retail y Trade</a>
+      <a href="#industrias">Logística y distribución</a>
+      <a href="#industrias">Ciudades y espacios públicos</a>
+      <a href="#industrias">Talento y promotoría</a>
+    </details>
+    <div class="nav-panel__links">
+      <a href="#casos">Casos</a>
+      <a href="#quienes">Nosotros</a>
+      <a href="#insights">Insights</a>
+      <a href="#cierre" data-open-contact>Contacto</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma">
+      <a href="#inicio" class="is-active" aria-current="true">ES</a>
+      <span class="lang__soon" lang="pt-BR">PT</span>
+    </div>
+  </div>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-label="Inicio">
+      <div class="hero__frame">
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-anden.png" aria-hidden="true">
+          <source src="assets/bg-hero.mp4" type="video/mp4">
+        </video>
+        <img class="hero__poster" src="assets/hero-anden.png" alt="">
+        <div class="hero__scrim"></div>
+        <img class="hero__mark" src="assets/ad-mark.svg" alt="" aria-hidden="true">
+        <div class="hero__top"></div>
+        <div class="hero__content">
+          <p class="eyebrow eyebrow--on-dark">We are future ready.</p>
+          <h1><span>Complex Data.</span> <span>Intelligent Decisions.</span></h1>
+          <p>Somos el laboratorio latinoamericano de inteligencia artificial que lleva la IA a la operación de retail, ventas de campo, logística y talento.</p>
+        </div>
+      </div>
+      <aside class="float-card" aria-label="Conoce más de AD">
+        <div class="float-card__media">
+          <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+            <source src="assets/quienes-demo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="float-card__label">Conoce más de AD</p>
+      </aside>
+    </section>
+
+    <section class="brand-marquee" aria-label="Plataformas de Artificial Dynamics" data-reveal>
+      <div class="brand-marquee__track">
+        <ul class="brand-marquee__list">
+          <li><img src="assets/marquee/viz.svg" alt="VIZ"></li>
+          <li><img src="assets/marquee/kvanto.svg" alt="Kvanto"></li>
+          <li><img src="assets/marquee/gosharp.svg" alt="GoSharp"></li>
+          <li><img src="assets/marquee/radyus.svg" alt="Radyus"></li>
+          <li><img src="assets/marquee/ctrl.svg" alt="CTRL+"></li>
+        </ul>
+        <ul class="brand-marquee__list" aria-hidden="true">
+          <li><img src="assets/marquee/viz.svg" alt=""></li>
+          <li><img src="assets/marquee/kvanto.svg" alt=""></li>
+          <li><img src="assets/marquee/gosharp.svg" alt=""></li>
+          <li><img src="assets/marquee/radyus.svg" alt=""></li>
+          <li><img src="assets/marquee/ctrl.svg" alt=""></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="intro" id="quienes" aria-labelledby="quienes-title">
+      <div class="intro__head" data-reveal>
+        <div class="intro__title">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2 id="quienes-title">Más de una década <span class="text-gradient">convirtiendo datos en decisiones.</span></h2>
+        </div>
+        <p>Desde México y Brasil, diseñamos plataformas de IA que ya operan en miles de puntos de venta, rutas y equipos de campo. Combinamos investigación de frontera con conocimiento profundo de la operación de nuestros clientes.</p>
+      </div>
+      <ul class="intro__stats" aria-label="Cifras" data-reveal-stagger="90">
+        <li class="stat">
+          <span class="stat__line" data-draw aria-hidden="true"></span>
+          <p class="stat__value"><span data-count="5">5</span></p>
+          <p class="stat__label">Plataformas de IA en producción</p>
+          <p class="stat__detail">VIZ · Kvanto · GoSharp · Radyus · CTRL+</p>
+        </li>
+        <li class="stat">
+          <span class="stat__line" data-draw aria-hidden="true"></span>
+          <p class="stat__value"><span data-count="50">50</span><span class="stat__suffix">+</span></p>
+          <p class="stat__label">Clientes Fortune 500 y Tier 1 LATAM</p>
+          <p class="stat__detail">Retail, consumo masivo, logística y servicios</p>
+        </li>
+        <li class="stat">
+          <span class="stat__line" data-draw aria-hidden="true"></span>
+          <p class="stat__value"><span data-count="8">8</span><span class="stat__suffix">+</span></p>
+          <p class="stat__label">Países en operación</p>
+          <p class="stat__detail">México, Brasil, Colombia, EUA, Perú, Ecuador, Chile y Argentina</p>
+        </li>
+      </ul>
+      <figure class="intro__video" data-reveal="scale">
+        <video src="assets/AD_Integrador_largo_16x9_voz_v3.mp4" poster="assets/quienes-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Video institucional de Artificial Dynamics"></video>
+      </figure>
+    </section>
+
+    <section class="eco" id="soluciones" aria-labelledby="eco-t">
+      <div class="eco__stage" data-eco-stage>
+        <header class="eco__intro">
+          <div class="eco__eyebrow">Ecosistema AD</div>
+          <h2 id="eco-t">Cinco plataformas. <span class="text-gradient text-gradient--purple">Una arquitectura.</span></h2>
+          <p class="eco__lead">Cada plataforma resuelve un frente de tu operación. Todas comparten la misma base de datos e IA: al adoptar una, desbloqueas las demás sin cambiar de proveedor.</p>
+        </header>
+
+        <div class="eco__frame">
+          <div class="eco__media-wrap" aria-hidden="true">
+            <div class="eco__media is-on" data-eco-media data-video="assets/eco-viz.mp4" style="--phg:linear-gradient(90deg,#3DAA6A,#3AA6C4)">
+              <img src="assets/eco-viz.jpg" alt="">
+              <div class="eco__media-ph">VIZ</div>
+            </div>
+            <div class="eco__media" data-eco-media data-video="assets/eco-kvanto.mp4" style="--phg:linear-gradient(90deg,#B5279E,#6A3FE0)">
+              <img src="assets/eco-kvanto.jpg" alt="">
+              <div class="eco__media-ph">KVANTO</div>
+            </div>
+            <div class="eco__media" data-eco-media data-video="assets/eco-gosharp.mp4" style="--phg:linear-gradient(90deg,#E8622A,#E8B931,#5DB760,#3A86D4,#6A3FE0)">
+              <img src="assets/eco-gosharp.jpg" alt="">
+              <div class="eco__media-ph">GOSHARP</div>
+            </div>
+            <div class="eco__media" data-eco-media data-video="assets/eco-radyus.mp4" style="--phg:linear-gradient(90deg,#2E8B57,#5DB760)">
+              <img src="assets/eco-radyus.jpg" alt="">
+              <div class="eco__media-ph">RADYUS</div>
+            </div>
+            <div class="eco__media" data-eco-media data-video="assets/eco-ctrl.mp4" style="--phg:linear-gradient(90deg,#3A3F4B,#9AA0AA)">
+              <img src="assets/eco-ctrl.jpg" alt="">
+              <div class="eco__media-ph">CTRL+</div>
+            </div>
+            <div class="eco__pips" aria-hidden="true">
+              <span class="eco__pip is-on" data-eco-pip></span>
+              <span class="eco__pip" data-eco-pip></span>
+              <span class="eco__pip" data-eco-pip></span>
+              <span class="eco__pip" data-eco-pip></span>
+              <span class="eco__pip" data-eco-pip></span>
+            </div>
+          </div>
+
+          <div class="eco__card">
+            <div class="eco__tl">
+              <div class="eco__core">Datos + IA de AD · una sola arquitectura</div>
+              <div class="eco__rail" data-eco-rail>
+                <div class="eco__rail-track"></div>
+                <div class="eco__rail-fill" data-eco-fill></div>
+                <button class="eco__tick is-on" type="button" data-eco-tick data-index="0" style="--c:#6A3FE0;top:calc(0% - 6px)" aria-label="VIZ" aria-current="true"></button>
+                <button class="eco__tick" type="button" data-eco-tick data-index="1" style="--c:#3A86D4;top:calc(25% - 6px)" aria-label="Kvanto"></button>
+                <button class="eco__tick" type="button" data-eco-tick data-index="2" style="--c:#5DB760;top:calc(50% - 6px)" aria-label="GoSharp"></button>
+                <button class="eco__tick" type="button" data-eco-tick data-index="3" style="--c:#E8B931;top:calc(75% - 6px)" aria-label="Radyus"></button>
+                <button class="eco__tick" type="button" data-eco-tick data-index="4" style="--c:#E8622A;top:calc(100% - 6px)" aria-label="CTRL+"></button>
+              </div>
+              <div class="eco__slides">
+                <article class="eco__slide is-on" data-eco-slide data-name="VIZ" data-tag="AI — Vision" data-g="linear-gradient(90deg,#3DAA6A,#3AA6C4)" style="--g:linear-gradient(90deg,#3DAA6A,#3AA6C4)">
+                  <div class="eco__name">VIZ</div>
+                  <div class="eco__tag"><i></i>AI — Vision</div>
+                  <p class="eco__desc">Visión computacional sobre las cámaras IP que ya tienes: flujo, filas, mapas de calor y prevención de pérdidas en tiempo real.</p>
+                  <div class="eco__meta">
+                    <div class="eco__proof"><b>7</b>versiones por industria en producción</div>
+                    <div class="eco__conn">Se conecta con<span class="eco__chip">Radyus</span></div>
+                  </div>
+                  <a class="eco__cta" href="#" aria-disabled="true">Conoce VIZ →</a>
+                </article>
+                <article class="eco__slide" data-eco-slide data-name="KVANTO" data-tag="AI — Sales" data-g="linear-gradient(90deg,#B5279E,#6A3FE0)" style="--g:linear-gradient(90deg,#B5279E,#6A3FE0)" aria-hidden="true">
+                  <div class="eco__name">KVANTO</div>
+                  <div class="eco__tag"><i></i>AI — Sales</div>
+                  <p class="eco__desc">Tu fuerza de campo y el punto de venta, monitoreados en tiempo real.</p>
+                  <div class="eco__meta">
+                    <div class="eco__pending">Descripción pendiente de confirmar con AD</div>
+                  </div>
+                  <a class="eco__cta" href="#" aria-disabled="true">Conoce Kvanto →</a>
+                </article>
+                <article class="eco__slide" data-eco-slide data-name="GOSHARP" data-tag="AI — Trade" data-g="linear-gradient(90deg,#E8622A,#E8B931,#5DB760,#3A86D4,#6A3FE0)" style="--g:linear-gradient(90deg,#E8622A,#E8B931,#5DB760,#3A86D4,#6A3FE0)" aria-hidden="true">
+                  <div class="eco__name">GOSHARP</div>
+                  <div class="eco__tag"><i></i>AI — Trade</div>
+                  <p class="eco__desc">Ejecución en punto de venta para consumo masivo y fuerza de campo: Perfect Store, share of shelf y quiebres de inventario.</p>
+                  <div class="eco__meta">
+                    <div class="eco__proof"><b>+15%</b>sell-out en SKUs core</div>
+                  </div>
+                  <a class="eco__cta" href="#" aria-disabled="true">Conoce GoSharp →</a>
+                </article>
+                <article class="eco__slide" data-eco-slide data-name="RADYUS" data-tag="AI — Logistics" data-g="linear-gradient(90deg,#2E8B57,#5DB760)" style="--g:linear-gradient(90deg,#2E8B57,#5DB760)" aria-hidden="true">
+                  <div class="eco__name">RADYUS</div>
+                  <div class="eco__tag"><i></i>AI — Logistics</div>
+                  <p class="eco__desc">Ruteo dinámico de última milla y planeación de visitas a escala continental, con torre de control en vivo.</p>
+                  <div class="eco__meta">
+                    <div class="eco__proof"><b>SAP · Oracle</b>integración nativa</div>
+                    <div class="eco__conn">Se conecta con<span class="eco__chip">VIZ</span></div>
+                  </div>
+                  <a class="eco__cta" href="#" aria-disabled="true">Conoce Radyus →</a>
+                </article>
+                <article class="eco__slide" data-eco-slide data-name="CTRL+" data-tag="AI — Workforce" data-g="linear-gradient(90deg,#3A3F4B,#9AA0AA)" style="--g:linear-gradient(90deg,#3A3F4B,#9AA0AA)" aria-hidden="true">
+                  <div class="eco__name">CTRL+</div>
+                  <div class="eco__tag"><i></i>AI — Workforce</div>
+                  <p class="eco__desc">Recluta, contrata, opera y da de baja a tu fuerza de trabajo de alta rotación en un solo flujo, en varios países.</p>
+                  <div class="eco__meta">
+                    <div class="eco__proof"><b>150K</b>candidatos verificados</div>
+                  </div>
+                  <a class="eco__cta" href="#" aria-disabled="true">Conoce CTRL+ →</a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eco__mobile">
+        <header class="eco__intro eco__intro--mobile">
+          <div class="eco__eyebrow">Ecosistema AD</div>
+          <h2>Cinco plataformas. <span class="text-gradient text-gradient--purple">Una arquitectura.</span></h2>
+          <p class="eco__lead">Cada plataforma resuelve un frente de tu operación. Todas comparten la misma base de datos e IA: al adoptar una, desbloqueas las demás sin cambiar de proveedor.</p>
+        </header>
+
+        <div class="eco__m-step" style="--c:#6A3FE0;--phg:linear-gradient(90deg,#3DAA6A,#3AA6C4);--g:linear-gradient(90deg,#3DAA6A,#3AA6C4)">
+          <div class="eco__m-media" data-video="assets/eco-viz.mp4"><img src="assets/eco-viz.jpg" alt="" loading="lazy"></div>
+          <div class="eco__m-card">
+            <span class="eco__m-bar"></span>
+            <div class="eco__name">VIZ</div>
+            <div class="eco__tag"><i></i>AI — Vision</div>
+            <p class="eco__desc">Visión computacional sobre las cámaras IP que ya tienes: flujo, filas, mapas de calor y prevención de pérdidas en tiempo real.</p>
+            <div class="eco__meta">
+              <div class="eco__proof"><b>7</b>versiones por industria en producción</div>
+              <div class="eco__conn">Se conecta con<span class="eco__chip">Radyus</span></div>
+            </div>
+            <a class="eco__cta" href="#" aria-disabled="true">Conoce VIZ →</a>
+          </div>
+        </div>
+
+        <div class="eco__m-step" style="--c:#3A86D4;--phg:linear-gradient(90deg,#B5279E,#6A3FE0);--g:linear-gradient(90deg,#B5279E,#6A3FE0)">
+          <div class="eco__m-media" data-video="assets/eco-kvanto.mp4"><img src="assets/eco-kvanto.jpg" alt="" loading="lazy"></div>
+          <div class="eco__m-card">
+            <span class="eco__m-bar"></span>
+            <div class="eco__name">KVANTO</div>
+            <div class="eco__tag"><i></i>AI — Sales</div>
+            <p class="eco__desc">Tu fuerza de campo y el punto de venta, monitoreados en tiempo real.</p>
+            <div class="eco__meta"><div class="eco__pending">Descripción pendiente de confirmar con AD</div></div>
+            <a class="eco__cta" href="#" aria-disabled="true">Conoce Kvanto →</a>
+          </div>
+        </div>
+
+        <div class="eco__m-step" style="--c:#5DB760;--phg:linear-gradient(90deg,#E8622A,#E8B931,#5DB760,#3A86D4,#6A3FE0);--g:linear-gradient(90deg,#E8622A,#E8B931,#5DB760,#3A86D4,#6A3FE0)">
+          <div class="eco__m-media" data-video="assets/eco-gosharp.mp4"><img src="assets/eco-gosharp.jpg" alt="" loading="lazy"></div>
+          <div class="eco__m-card">
+            <span class="eco__m-bar"></span>
+            <div class="eco__name">GOSHARP</div>
+            <div class="eco__tag"><i></i>AI — Trade</div>
+            <p class="eco__desc">Ejecución en punto de venta para consumo masivo y fuerza de campo: Perfect Store, share of shelf y quiebres de inventario.</p>
+            <div class="eco__meta"><div class="eco__proof"><b>+15%</b>sell-out en SKUs core</div></div>
+            <a class="eco__cta" href="#" aria-disabled="true">Conoce GoSharp →</a>
+          </div>
+        </div>
+
+        <div class="eco__m-step" style="--c:#E8B931;--phg:linear-gradient(90deg,#2E8B57,#5DB760);--g:linear-gradient(90deg,#2E8B57,#5DB760)">
+          <div class="eco__m-media" data-video="assets/eco-radyus.mp4"><img src="assets/eco-radyus.jpg" alt="" loading="lazy"></div>
+          <div class="eco__m-card">
+            <span class="eco__m-bar"></span>
+            <div class="eco__name">RADYUS</div>
+            <div class="eco__tag"><i></i>AI — Logistics</div>
+            <p class="eco__desc">Ruteo dinámico de última milla y planeación de visitas a escala continental, con torre de control en vivo.</p>
+            <div class="eco__meta">
+              <div class="eco__proof"><b>SAP · Oracle</b>integración nativa</div>
+              <div class="eco__conn">Se conecta con<span class="eco__chip">VIZ</span></div>
+            </div>
+            <a class="eco__cta" href="#" aria-disabled="true">Conoce Radyus →</a>
+          </div>
+        </div>
+
+        <div class="eco__m-step" style="--c:#E8622A;--phg:linear-gradient(90deg,#3A3F4B,#9AA0AA);--g:linear-gradient(90deg,#3A3F4B,#9AA0AA)">
+          <div class="eco__m-media" data-video="assets/eco-ctrl.mp4"><img src="assets/eco-ctrl.jpg" alt="" loading="lazy"></div>
+          <div class="eco__m-card">
+            <span class="eco__m-bar"></span>
+            <div class="eco__name">CTRL+</div>
+            <div class="eco__tag"><i></i>AI — Workforce</div>
+            <p class="eco__desc">Recluta, contrata, opera y da de baja a tu fuerza de trabajo de alta rotación en un solo flujo, en varios países.</p>
+            <div class="eco__meta"><div class="eco__proof"><b>150K</b>candidatos verificados</div></div>
+            <a class="eco__cta" href="#" aria-disabled="true">Conoce CTRL+ →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="industries" id="industrias" aria-labelledby="industrias-title">
+      <div class="industries__top">
+        <div class="industries__title" data-reveal>
+          <p class="eyebrow">Industrias</p>
+          <h2 id="industrias-title"><span>IA aplicada donde</span> <span class="text-gradient text-gradient--orange">ocurre la operación.</span></h2>
+          <p>Retail, logística, talento y más: la misma IA, en el lugar donde el trabajo ya sucede.</p>
+        </div>
+        <div class="industries__actions" data-reveal>
+          <div class="ind-nav">
+            <button class="icon-btn" type="button" data-ind-prev aria-label="Industria anterior" aria-controls="ind-viewport" disabled>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+            </button>
+            <button class="icon-btn" type="button" data-ind-next aria-label="Industria siguiente" aria-controls="ind-viewport">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="ind-viewport" id="ind-viewport" data-ind-viewport tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Carrusel de industrias">
+        <div class="ind-track" data-reveal-stagger="70">
+          <a class="ind-card product product--kvanto" href="#industrias">
+            <img src="assets/ind-retail.jpg" alt="">
+            <div class="ind-card__shade"></div>
+            <div class="ind-card__body"><div><h3>Retail y Trade</h3><p>Ejecución en tienda y anaquel.</p></div><span class="ind-card__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></div>
+          </a>
+          <a class="ind-card product product--radyus" href="#industrias">
+            <img src="assets/ind-logistica.jpg" alt="">
+            <div class="ind-card__shade"></div>
+            <div class="ind-card__body"><div><h3>Logística y distribución</h3><p>Rutas, andenes y última milla.</p></div><span class="ind-card__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></div>
+          </a>
+          <a class="ind-card product product--viz" href="#industrias">
+            <img src="assets/ind-ciudades.jpg" alt="">
+            <div class="ind-card__shade"></div>
+            <div class="ind-card__body"><div><h3>Ciudades y espacios públicos</h3><p>Flujo y operación urbana.</p></div><span class="ind-card__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></div>
+          </a>
+          <a class="ind-card product product--ctrl" href="#industrias">
+            <img src="assets/ind-talento.jpg" alt="">
+            <div class="ind-card__shade"></div>
+            <div class="ind-card__body"><div><h3>Talento y promotoría</h3><p>Equipos de campo medibles.</p></div><span class="ind-card__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></div>
+          </a>
+          <a class="ind-card product product--gosharp" href="#industrias">
+            <img src="assets/ind-consumo.jpg" alt="Equipo ejecutivo revisando resultados de distribución">
+            <div class="ind-card__shade"></div>
+            <div class="ind-card__body"><div><h3>Consumo masivo</h3><p>Marcas que llegan a cada punto de venta.</p></div><span class="ind-card__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></div>
+          </a>
+          <a class="ind-card product product--kvanto" href="#industrias">
+            <img src="assets/ind-farmaceutica.jpg" alt="Profesional en centro de distribución farmacéutico">
+            <div class="ind-card__shade"></div>
+            <div class="ind-card__body"><div><h3>Farmacéutica y salud</h3><p>Inventario y distribución bajo control.</p></div><span class="ind-card__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients" id="clientes" aria-labelledby="clientes-title">
+      <div class="clients__top">
+        <div class="clients__copy" data-reveal="left">
+          <p class="clients__kicker">Clientes</p>
+          <h2 id="clientes-title"><span>Estas</span><span>empresas</span><span class="text-gradient">confían en nosotros.</span></h2>
+          <p>Llevamos la IA a la tienda, la ruta y el equipo de campo, y medimos lo que cambia en la operación.</p>
+        </div>
+        <ul class="clients__logos" aria-label="Empresas que confían en nosotros" data-client-logos data-reveal-stagger="60">
+          <li><img src="img/customers/Coca-Cola_logo.svg%201.png" alt="Coca-Cola" loading="lazy"></li>
+          <li><img src="img/customers/Samsung_Orig_Wordmark_BLUE_RGB%201.png" alt="Samsung" loading="lazy"></li>
+          <li><img src="img/customers/Bimbo_logo%201.png" alt="Bimbo" loading="lazy"></li>
+          <li><img src="img/customers/Citibanamex_logo.svg%201.png" alt="Citibanamex" loading="lazy"></li>
+          <li><img src="img/customers/Pepsi_logo_2014.svg%201.png" alt="Pepsi" loading="lazy"></li>
+          <li><img src="img/customers/Pfizer_logo.svg.png" alt="Pfizer" loading="lazy"></li>
+          <li><img src="img/customers/Playstation_logo_colour.svg%201.png" alt="PlayStation" loading="lazy"></li>
+          <li><img src="img/customers/Colgate_logo_red.svg%201.png" alt="Colgate" loading="lazy"></li>
+          <li><img src="img/customers/nestle-13%202.png" alt="Nestlé" loading="lazy"></li>
+        </ul>
+      </div>
+      <div class="clients__stage" data-reveal>
+        <div class="clients__nav">
+          <button class="icon-btn" type="button" data-client-prev aria-label="Comentario anterior">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+          </button>
+          <button class="icon-btn" type="button" data-client-next aria-label="Comentario siguiente">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+        <div class="clients__viewport">
+          <div class="clients__track" data-client-track>
+            <article class="quote is-active" data-client-card>
+              <span class="quote__mark" aria-hidden="true">“</span>
+              <p>La reposición dejó de depender del recorrido manual. Vemos el anaquel y la orden de surtido sale el mismo día.</p>
+              <footer class="quote__who">
+                <span class="quote__badge" aria-hidden="true">R</span>
+                <span><strong>Dirección de trade</strong><small>Retail</small></span>
+              </footer>
+              <img class="quote__photo" src="assets/ind-retail.jpg" alt="">
+            </article>
+            <article class="quote" data-client-card>
+              <span class="quote__mark" aria-hidden="true">“</span>
+              <p>Las rutas se ajustan con lo que pasa en la calle, no con el plan de la mañana. El centro de operación ve el cambio al momento.</p>
+              <footer class="quote__who">
+                <span class="quote__badge" aria-hidden="true">L</span>
+                <span><strong>Operaciones</strong><small>Logística</small></span>
+              </footer>
+              <img class="quote__photo" src="assets/ind-logistica.jpg" alt="">
+            </article>
+            <article class="quote" data-client-card>
+              <span class="quote__mark" aria-hidden="true">“</span>
+              <p>Cubrir una vacante de campo pasó de semanas a días, con el expediente verificado antes de salir a tienda.</p>
+              <footer class="quote__who">
+                <span class="quote__badge" aria-hidden="true">T</span>
+                <span><strong>Talento de campo</strong><small>Promotoría</small></span>
+              </footer>
+              <img class="quote__photo" src="assets/ind-talento.jpg" alt="">
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why" id="casos" aria-labelledby="oportunidad-title">
+      <header class="why__head" data-reveal>
+        <p class="eyebrow">La oportunidad</p>
+        <h2 id="oportunidad-title"><span>La mayoría de las empresas ya usa IA.</span> <span class="text-gradient">Pocas la convierten en resultados.</span></h2>
+        <p>Ahí es donde entramos: la llevamos a la operación diaria y medimos su impacto.</p>
+      </header>
+      <div class="band">
+      <div class="band__bgs" aria-hidden="true">
+        <img class="is-active" src="assets/band-ciencia.jpg" alt="">
+        <img src="assets/band-piloto.jpg" alt="">
+        <img src="assets/band-medida.jpg" alt="">
+        <img src="assets/band-medible.jpg" alt="">
+      </div>
+      <div class="band__shade"></div>
+      <div class="band__intro" data-reveal>
+        <p class="eyebrow eyebrow--on-dark">Resultados en operación</p>
+      </div>
+      <div class="stack-wrap">
+        <div class="sheet" aria-hidden="true"></div>
+        <div class="sheet sheet--2" aria-hidden="true"></div>
+        <div class="sheet sheet--3" aria-hidden="true"></div>
+        <a class="case-card is-active" data-case href="#soluciones" aria-label="Ciencia aplicada, GoSharp">
+          <div class="case-card__copy">
+            <div class="case-card__tags"><span class="tag tag--brand">Ciencia aplicada</span><span class="tag">GoSharp</span></div>
+            <div class="case-card__metric"><span>+</span><span data-count="140">140</span><span>M</span></div>
+            <p>Productos identificados en anaquel con visión computacional.</p>
+          </div>
+          <div class="case-card__media"><img src="assets/band-ciencia.jpg" alt=""></div>
+        </a>
+        <a class="case-card" data-case href="#soluciones" hidden aria-label="Del piloto a la operación, GoSharp">
+          <div class="case-card__copy">
+            <div class="case-card__tags"><span class="tag tag--brand">Del piloto a la operación</span><span class="tag">GoSharp</span></div>
+            <div class="case-card__metric"><span>+</span><span data-count="900">900</span><span>K</span></div>
+            <p>Rutas planeadas y ejecutadas al año.</p>
+          </div>
+          <div class="case-card__media"><img src="assets/band-piloto.jpg" alt=""></div>
+        </a>
+        <a class="case-card" data-case href="#soluciones" hidden aria-label="A la medida, CTRL+">
+          <div class="case-card__copy">
+            <div class="case-card__tags"><span class="tag tag--brand">A la medida</span><span class="tag">CTRL+</span></div>
+            <div class="case-card__metric">24–36 h</div>
+            <p>Tiempo para cubrir una vacante de personal en campo.</p>
+          </div>
+          <div class="case-card__media"><img src="assets/band-medida.jpg" alt=""></div>
+        </a>
+        <a class="case-card" data-case href="#soluciones" hidden aria-label="IA medible, Kvanto">
+          <div class="case-card__copy">
+            <div class="case-card__tags"><span class="tag tag--brand">IA medible</span><span class="tag">Kvanto</span></div>
+            <div class="case-card__metric"><span>+</span><span data-count="27">27</span><span>%</span></div>
+            <p>De optimización de inventarios.</p>
+          </div>
+          <div class="case-card__media"><img src="assets/band-medible.jpg" alt=""></div>
+        </a>
+      </div>
+      <div class="band__controls">
+        <button class="icon-btn icon-btn--ghost" type="button" data-case-prev aria-label="Caso anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+        </button>
+        <div class="dots" role="tablist" aria-label="Casos">
+          <button type="button" data-case-dot aria-selected="true" aria-label="Caso 1"></button>
+          <button type="button" data-case-dot aria-selected="false" aria-label="Caso 2"></button>
+          <button type="button" data-case-dot aria-selected="false" aria-label="Caso 3"></button>
+          <button type="button" data-case-dot aria-selected="false" aria-label="Caso 4"></button>
+        </div>
+        <button class="icon-btn icon-btn--ghost" type="button" data-case-next aria-label="Caso siguiente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+      </div>
+    </section>
+
+    <section class="social" id="linkedin" aria-labelledby="linkedin-title">
+      <div class="social__top" data-reveal>
+        <div class="social__title">
+          <h2 id="linkedin-title"><span>Síguenos en</span> <span class="text-gradient">LinkedIn.</span></h2>
+          <p>Casos, investigación y lo que pasa en la operación, contado por el equipo.</p>
+        </div>
+        <a class="btn btn--gradient" href="#linkedin">Ver perfil<span class="btn__circle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+      </div>
+      <div class="posts" data-reveal-stagger="80">
+        <article class="post">
+          <div class="post__media"><img src="assets/ind-retail.png" alt=""><span class="post__play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg></span></div>
+          <div class="post__who"><span class="post__avatar" aria-hidden="true">AD</span><div><b>Artificial Dynamics</b><br><span>hace 2 días</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"></path></svg></div>
+          <p>Así se ve una jornada de reposición guiada por visión por computadora: del anaquel vacío a la orden de surtido en minutos.</p>
+          <a href="#linkedin">Leer más →</a>
+        </article>
+        <article class="post">
+          <div class="post__media"><img src="assets/hero-anden.png" alt=""></div>
+          <div class="post__who"><span class="post__avatar" aria-hidden="true">AD</span><div><b>Artificial Dynamics</b><br><span>hace 5 días</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"></path></svg></div>
+          <p>Nuestro equipo de investigación comparte cómo entrenamos modelos de demanda con datos de miles de puntos de venta en la región.</p>
+          <a href="#linkedin">Leer más →</a>
+        </article>
+        <article class="post">
+          <div class="post__media"><img src="assets/ind-logistica.png" alt=""><span class="post__play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg></span></div>
+          <div class="post__who"><span class="post__avatar" aria-hidden="true">AD</span><div><b>Artificial Dynamics</b><br><span>hace 1 semana</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"></path></svg></div>
+          <p>Rutas que se ajustan solas: un recorrido por el centro de operación de Radyus durante un pico de entregas.</p>
+          <a href="#linkedin">Leer más →</a>
+        </article>
+        <article class="post">
+          <div class="post__media"><img src="assets/casos-bg.png" alt=""></div>
+          <div class="post__who"><span class="post__avatar" aria-hidden="true">AD</span><div><b>Artificial Dynamics</b><br><span>hace 2 semanas</span></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"></path></svg></div>
+          <p>Estuvimos en el foro de innovación logística en São Paulo hablando de IA aplicada a la última milla.</p>
+          <a href="#linkedin">Leer más →</a>
+        </article>
+      </div>
+      <div class="social__more-mobile">
+        <a class="btn btn--gradient" href="#linkedin">Ver perfil<span class="btn__circle" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-end" id="cierre">
+    <video class="site-end__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <source src="assets/footer-bg.mp4" type="video/mp4">
+    </video>
+    <div class="site-end__shade" aria-hidden="true"></div>
+    <div class="site-end__inner">
+      <div class="site-end__cta">
+        <h2 data-reveal>Llevemos la IA a tu operación.</h2>
+        <p data-reveal>Cuéntanos tu reto y te mostramos cómo resolverlo con datos.</p>
+        <button class="btn" type="button" data-open-contact style="margin-top: 24px;">
+          Solicitar demo
+          <span class="btn__circle" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </button>
+      </div>
+      <hr class="site-end__rule" id="contacto">
+      <div class="footer-grid" data-reveal-stagger="70">
+        <div>
+          <h2>Contacto</h2>
+          <div class="footer-contact">
+            <span>México · Av. Ejemplo 123, CDMX</span>
+            <span>Brasil · Av. Exemplo 456, São Paulo</span>
+            <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+            <span>+52 55 0000 0000 · +55 11 0000 0000</span>
+          </div>
+        </div>
+        <div>
+          <h2>Soluciones</h2>
+          <div class="footer-links">
+            <a href="#soluciones">GoSharp</a>
+            <a href="#soluciones">Kvanto</a>
+            <a href="#soluciones">Radyus</a>
+            <a href="#soluciones">VIZ</a>
+            <a href="#soluciones">CTRL+</a>
+          </div>
+        </div>
+        <div>
+          <h2>Industrias</h2>
+          <div class="footer-links">
+            <a href="#industrias">Retail y Trade</a>
+            <a href="#industrias">Logística y distribución</a>
+            <a href="#industrias">Ciudades y espacios públicos</a>
+            <a href="#industrias">Talento y promotoría</a>
+          </div>
+        </div>
+        <div>
+          <h2>Compañía</h2>
+          <div class="footer-links">
+            <a href="#quienes">Nosotros</a>
+            <a href="#casos">Casos</a>
+            <a href="#insights">Insights</a>
+            <a href="#cierre">Trabaja con nosotros</a>
+          </div>
+        </div>
+        <div>
+          <h2>Social</h2>
+          <div class="footer-links">
+            <a href="#linkedin">LinkedIn</a>
+            <a href="mailto:contacto@ejemplo.com">Correo</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-acc">
+        <details open>
+          <summary>Contacto <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <p>México · Av. Ejemplo 123, CDMX</p>
+          <p>Brasil · Av. Exemplo 456, São Paulo</p>
+          <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+        </details>
+        <details>
+          <summary>Soluciones <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <a href="#soluciones">GoSharp</a><a href="#soluciones">Kvanto</a><a href="#soluciones">Radyus</a><a href="#soluciones">VIZ</a><a href="#soluciones">CTRL+</a>
+        </details>
+        <details>
+          <summary>Industrias <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <a href="#industrias">Retail y Trade</a><a href="#industrias">Logística y distribución</a><a href="#industrias">Ciudades y espacios públicos</a><a href="#industrias">Talento y promotoría</a>
+        </details>
+        <details>
+          <summary>Compañía <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <a href="#quienes">Nosotros</a><a href="#casos">Casos</a><a href="#insights">Insights</a><a href="#cierre">Trabaja con nosotros</a>
+        </details>
+      </div>
+      <div class="footer-base">
+        <span class="footer-copy">© 2026 Artificial Dynamics — Todos los derechos reservados</span>
+        <span class="footer-legal">
+          <a href="#contacto">Términos y condiciones</a>
+          <a href="#contacto">Aviso de privacidad</a>
+          <a href="#contacto">Código de ética</a>
+        </span>
+        <div class="lang" role="group" aria-label="Idioma">
+          <a href="#inicio" class="is-active" aria-current="true">ES</a>
+          <span class="lang__soon" lang="pt-BR">PT</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+  </button>
+
+  <!-- Floating Chatbot -->
+  <div class="chatbot" data-chatbot>
+    <div class="chatbot__panel" id="chatbot-panel" role="dialog" aria-label="Asistente Artificial Dynamics" hidden>
+      <div class="chatbot__head">
+        <div class="chatbot__brand">
+          <span class="chatbot__avatar" aria-hidden="true"><img src="assets/ad-mark.svg" alt=""></span>
+          <div>
+            <strong>Asistente AD</strong>
+            <small>Inteligencia Artificial · LATAM</small>
+          </div>
+        </div>
+        <button class="chatbot__close" type="button" data-chatbot-close aria-label="Cerrar asistente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="chatbot__body" data-chatbot-messages aria-live="polite">
+        <div class="chatbot__msg chatbot__msg--bot">
+          Hola. Soy el asistente de Artificial Dynamics. Puedo orientarte sobre nuestras soluciones de IA, demos y soporte. ¿En qué te ayudo?
+        </div>
+      </div>
+      <div class="chatbot__chips" data-chatbot-chips>
+        <button type="button" data-chat-chip="Solicitar demo">Solicitar demo</button>
+        <button type="button" data-chat-chip="GoSharp">GoSharp</button>
+        <button type="button" data-chat-chip="Kvanto">Kvanto</button>
+        <button type="button" data-chat-chip="Radyus">Radyus</button>
+        <button type="button" data-chat-chip="Hablar con un asesor">Hablar con un asesor</button>
+      </div>
+      <form class="chatbot__form" data-chatbot-form>
+        <input type="text" name="message" placeholder="Escribe tu mensaje..." autocomplete="off" aria-label="Escribe tu mensaje">
+        <button type="submit" aria-label="Enviar mensaje">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+        </button>
+      </form>
+    </div>
+    <button class="chatbot__fab" type="button" data-chatbot-toggle aria-expanded="false" aria-controls="chatbot-panel" aria-label="Abrir asistente de Artificial Dynamics">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+    </button>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="contact-modal" data-contact-modal role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="contact-modal__backdrop" data-contact-close></div>
+    <div class="contact-modal__card">
+      <aside class="contact-modal__aside">
+        <div class="contact-modal__logo">
+          <img src="assets/ad-logo.png" alt="Artificial Dynamics">
+        </div>
+        <h2 id="contact-modal-title">Solicita tu demo</h2>
+        <p class="contact-modal__lead">Cuéntanos sobre tu operación y un especialista se pondrá en contacto contigo en menos de 24 horas.</p>
+        <hr class="contact-modal__rule">
+        <ul class="contact-modal__info">
+          <li>
+            <span class="contact-modal__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg></span>
+            <div>
+              <small>Teléfono</small>
+              <span>+52 55 0000 0000 · +55 11 0000 0000</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-modal__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg></span>
+            <div>
+              <small>Correo</small>
+              <span>contacto@ejemplo.com</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-modal__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+            <div>
+              <small>Ubicación</small>
+              <span>México · CDMX<br>Brasil · São Paulo</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+      <div class="contact-modal__main">
+        <button class="contact-modal__close" type="button" data-contact-close aria-label="Cerrar formulario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+        <form class="contact-form" data-contact-form>
+          <div class="contact-form__grid">
+            <label class="contact-field">
+              <span>Nombre completo</span>
+              <input type="text" name="name" placeholder="Tu nombre completo" required>
+            </label>
+            <label class="contact-field">
+              <span>Empresa / Organización</span>
+              <input type="text" name="company" placeholder="Nombre de tu empresa" required>
+            </label>
+            <label class="contact-field">
+              <span>Correo electrónico</span>
+              <input type="email" name="email" placeholder="tu@empresa.com" required>
+            </label>
+            <label class="contact-field">
+              <span>Teléfono</span>
+              <input type="tel" name="phone" placeholder="+52 (55) 0000-0000">
+            </label>
+          </div>
+          <label class="contact-field contact-field--full">
+            <span>Mensaje <small>(opcional)</small></span>
+            <textarea name="message" rows="4" placeholder="Cuéntanos qué necesitas..."></textarea>
+          </label>
+          <button class="contact-form__submit" type="submit">Enviar solicitud</button>
+        </form>
+        <div class="contact-modal__success" data-contact-success hidden>
+          <span class="contact-modal__check" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+          </span>
+          <h3>¡Solicitud enviada!</h3>
+          <p>Gracias por escribirnos. Un especialista de Artificial Dynamics se pondrá en contacto contigo en menos de 24 horas.</p>
+          <button class="contact-form__submit" type="button" data-contact-close>Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/ecosistema.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

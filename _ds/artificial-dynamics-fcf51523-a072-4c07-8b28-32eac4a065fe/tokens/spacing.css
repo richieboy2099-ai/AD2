@@ -1,0 +1,14 @@
+:root{
+--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;--space-24:96px;--space-32:128px;--space-40:160px;
+--container-max:1280px;--grid-columns:12;/* @kind other */--grid-gutter:24px;--margin-desktop:80px;--margin-tablet:40px;--margin-mobile:20px;
+--section-gap:128px;--bp-desktop:1440px;--bp-laptop:1024px;--bp-tablet:768px;--bp-mobile:390px;
+--radius-sm:8px;--radius-md:16px;--radius-lg:24px;--radius-xl:32px;--radius-pill:999px;
+--border-card:1px solid var(--color-border);
+--shadow-1:0 1px 2px rgba(39,53,123,.04),0 8px 24px rgba(39,53,123,.06);
+--shadow-2:0 2px 4px rgba(39,53,123,.06),0 16px 40px rgba(39,53,123,.12);
+--focus-ring:0 0 0 2px #fff,0 0 0 4px var(--color-primary-400);
+--duration-fast:150ms;/* @kind other */--duration-base:250ms;/* @kind other */--duration-medium:400ms;/* @kind other */--duration-carousel:500ms;/* @kind other */--duration-slow:700ms;/* @kind other */
+--ease-standard:cubic-bezier(0.2,0,0,1);/* @kind other */--ease-enter:cubic-bezier(0.16,1,0.3,1);/* @kind other */
+}
+@media (max-width:767px){:root{--section-gap:80px}}
+@media (prefers-reduced-motion:reduce){:root{--duration-fast:0ms;/* @kind other */--duration-base:0ms;/* @kind other */--duration-medium:0ms;/* @kind other */--duration-carousel:0ms;/* @kind other */--duration-slow:0ms;/* @kind other */}}

@@ -1,0 +1,7 @@
+:root{
+--mesh-opacity-light-min:0.35;/* @kind other */--mesh-opacity-light-max:0.6;/* @kind other */--mesh-opacity-dark-min:0.25;/* @kind other */--mesh-opacity-dark-max:0.45;/* @kind other */--mesh-stroke:0.9px;--mesh-cycle:25s;/* @kind other */
+--blur-card:16px;--card-floating-bg:rgba(18,24,56,.7);--card-floating-width:280px;
+--nav-height-desktop:80px;--nav-height-mobile:64px;
+--card-industry-width:300px;--card-solution-width:420px;--card-case-width:340px;--card-news-featured-width:640px;--card-linkedin-width:300px;--card-exec-width:280px;
+--tap-target-min:44px;
+}

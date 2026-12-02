@@ -1,0 +1,8 @@
+:root{
+--color-primary-50:#F4F6FB;--color-primary-100:#E8EBF7;--color-primary-200:#C9D0EC;--color-primary-300:#9AA6D8;--color-primary-400:#6474BC;--color-primary-500:#3B4A99;--color-primary-600:#27357B;--color-primary-700:#1F2A63;--color-primary-800:#18204D;--color-primary-900:#121838;
+--color-ink:#0F1530;--color-text-2:#5A6178;--color-text-3:#8A90A6;--color-border:#DDE1EC;--color-surface:#FFFFFF;--color-surface-alt:#F5F6FA;
+--color-accent:#1F9D55;--color-success:#1F9D55;--color-warning:#C98A0B;--color-error:#C2363B;--color-info:#27357B;
+--color-mesh-end:#8FC3C4;
+--color-on-brand:#FFFFFF;--color-focus:#6474BC;
+--bg-band:var(--color-primary-600);--bg-emphasis:var(--color-primary-900);
+}

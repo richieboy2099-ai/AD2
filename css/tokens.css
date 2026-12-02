@@ -1,0 +1,158 @@
+:root {
+  --color-primary-50: #F4F6FB;
+  --color-primary-100: #E8EBF7;
+  --color-primary-200: #C9D0EC;
+  --color-primary-300: #9AA6D8;
+  --color-primary-400: #6474BC;
+  --color-primary-500: #3B4A99;
+  --color-primary-600: #27357B;
+  --color-primary-700: #1F2A63;
+  --color-primary-800: #18204D;
+  --color-primary-900: #121838;
+
+  --color-neutral-950: #0A0A0B;
+  --color-neutral-900: #17171A;
+  --color-neutral-800: #26262B;
+  --color-neutral-700: #3A3A40;
+  --color-neutral-600: #52525A;
+  --color-neutral-500: #6E6E76;
+  --color-neutral-400: #8E8E96;
+  --color-neutral-300: #B4B4BA;
+  --color-neutral-200: #D6D6DA;
+  --color-neutral-100: #EBEBED;
+  --color-neutral-50: #F6F6F7;
+
+  --color-ink: #0F1530;
+  --color-text-2: #5A6178;
+  --color-text-3: #8A90A6;
+  --color-border: #DDE1EC;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F5F6FA;
+
+  --color-accent: #1F9D55;
+  --color-success: #1F9D55;
+  --color-warning: #C98A0B;
+  --color-error: #C2363B;
+  --color-info: #27357B;
+  --color-on-brand: #FFFFFF;
+  --color-mesh-end: #8FC3C4;
+  --gradient-brand: linear-gradient(90deg, #2F5BD3 0%, #2C8BE0 50%, #1FB3CB 100%);
+  --gradient-brand-strong: linear-gradient(90deg, #27357B 0%, #2F5BD3 50%, #1A8FA8 100%);
+  --gradient-brand-vivid: linear-gradient(90deg, #3A63E0 0%, #1E78C8 52%, #0E7490 100%);
+  --gradient-orange: linear-gradient(90deg, #FF6A00 0%, #F79A0E 55%, #F2B705 100%);
+  --gradient-spectrum: linear-gradient(90deg, #E8622A 0%, #E8B931 25%, #5DB760 50%, #3A86D4 75%, #6A3FE0 100%);
+
+  --product-gosharp-from: #4A80FF;
+  --product-gosharp-to: #3B2A7A;
+  --product-kvanto-from: #9B5FD0;
+  --product-kvanto-to: #642C8C;
+  --product-radyus-from: #34C766;
+  --product-radyus-to: #1B8A4C;
+  --product-viz-from: #05B8B8;
+  --product-viz-to: #005A8A;
+  --product-ctrl-from: #F5B54A;
+  --product-ctrl-to: #EA6A2A;
+  --gradient-purple: linear-gradient(90deg, var(--product-kvanto-from) 0%, #6A3FE0 55%, var(--product-kvanto-to) 100%);
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --text-display: 72px;
+  --lh-display: 80px;
+  --text-h1: 56px;
+  --lh-h1: 64px;
+  --text-h2: 40px;
+  --lh-h2: 48px;
+  --text-h3: 28px;
+  --lh-h3: 36px;
+  --text-h4: 20px;
+  --lh-h4: 28px;
+  --text-body-l: 18px;
+  --lh-body-l: 28px;
+  --text-body: 16px;
+  --lh-body: 26px;
+  --text-small: 14px;
+  --lh-small: 20px;
+  --text-caption: 12px;
+  --lh-caption: 16px;
+  --tracking-eyebrow: 0.08em;
+  --measure: 68ch;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+
+  --container-max: 1280px;
+  --grid-gutter: 24px;
+  --page-pad: 80px;
+  --section-gap: 128px;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --border-card: 1px solid var(--color-border);
+  --shadow-1: 0 1px 2px rgba(39, 53, 123, 0.04), 0 8px 24px rgba(39, 53, 123, 0.06);
+  --shadow-2: 0 2px 4px rgba(39, 53, 123, 0.06), 0 16px 40px rgba(39, 53, 123, 0.12);
+  --focus-ring: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-primary-400);
+
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-medium: 400ms;
+  --duration-carousel: 500ms;
+  --duration-slow: 700ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --nav-height: 80px;
+  --card-floating-width: 280px;
+  --blur-card: 16px;
+  --z-nav: 100;
+  --z-dropdown: 110;
+  --z-modal: 200;
+}
+
+@media (max-width: 1023px) {
+  :root { --page-pad: 40px; }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-display: 44px;
+    --lh-display: 50px;
+    --text-h1: 36px;
+    --lh-h1: 42px;
+    --text-h2: 28px;
+    --lh-h2: 34px;
+    --text-h3: 22px;
+    --lh-h3: 28px;
+    --text-h4: 18px;
+    --lh-h4: 26px;
+    --text-body-l: 17px;
+    --lh-body-l: 26px;
+    --lh-body: 24px;
+    --page-pad: 20px;
+    --section-gap: 80px;
+    --nav-height: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-medium: 0ms;
+    --duration-carousel: 0ms;
+    --duration-slow: 0ms;
+  }
+}

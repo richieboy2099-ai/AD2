@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="_ds/artificial-dynamics-fcf51523-a072-4c07-8b28-32eac4a065fe/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/artificial-dynamics-fcf51523-a072-4c07-8b28-32eac4a065fe/tokens/colors.css">
+<link rel="stylesheet" href="_ds/artificial-dynamics-fcf51523-a072-4c07-8b28-32eac4a065fe/tokens/typography.css">
+<link rel="stylesheet" href="_ds/artificial-dynamics-fcf51523-a072-4c07-8b28-32eac4a065fe/tokens/spacing.css">
+<link rel="stylesheet" href="_ds/artificial-dynamics-fcf51523-a072-4c07-8b28-32eac4a065fe/tokens/components.css">
+<link rel="stylesheet" href="_ds/artificial-dynamics-fcf51523-a072-4c07-8b28-32eac4a065fe/styles.css">
+<script src="_ds/artificial-dynamics-fcf51523-a072-4c07-8b28-32eac4a065fe/_ds_bundle.js"></script>
+<script src="./image-slot.js"></script>
+<style>body{margin:0;background:#E6E8EE}*{box-sizing:border-box}a{color:var(--color-primary-600);text-decoration:none}a:hover{color:var(--color-primary-700)}details>summary::-webkit-details-marker{display:none}</style>
+</helmet>
+
+<div style="padding:64px 80px 120px;display:flex;flex-direction:column;gap:40px;width:max-content">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;width:2290px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font:600 12px/16px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#5A6178;text-transform:uppercase">Artificial Dynamics · Página de inicio · Sistema de diseño 1.2</div>
+      <div style="font:600 40px/48px var(--font-display);color:var(--color-primary-600);letter-spacing:-.01em">Inicio — desktop 1440 y móvil 390</div>
+    </div>
+    <div style="font:13px/20px system-ui,sans-serif;color:#5A6178;max-width:560px;text-wrap:pretty">Imágenes del hero e industrias tomadas de la referencia; el resto son espacios para arrastrar fotografía real. Todas las cifras, casos y contactos están marcados como Provisional. Notas de implementación en el margen izquierdo.</div>
+  </div>
+
+  <div style="display:flex;gap:80px;align-items:flex-start">
+
+    <!-- ======================= DESKTOP ======================= -->
+    <div style="display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:300px 1440px;column-gap:40px;padding-bottom:12px">
+        <div style="font:600 12px/16px ui-monospace,Menlo,monospace;color:#5A6178;text-transform:uppercase;letter-spacing:.06em">Notas de comportamiento</div>
+        <div style="font:600 12px/16px ui-monospace,Menlo,monospace;color:#5A6178;text-transform:uppercase;letter-spacing:.06em">Desktop · 1440 px</div>
+      </div>
+
+      <!-- 01 + 02 NAV + HERO -->
+      <div data-screen-label="01–02 Navegación y hero" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:28px;padding-top:24px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">01</span><b style="font-weight:600">Navegación</b></div>
+            <div>Transparente sobre el hero. Al salir del hero pasa a <b>sólida blanca</b>: fondo #FFF, sombra 1, texto ink, logo a color, enlace activo con subrayado primary-600. Transición 250 ms, ease estándar.</div>
+            <div style="background:#fff;border-radius:8px;box-shadow:var(--shadow-1);height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;margin-top:4px">
+              <span style="display:inline-block;width:72px;height:16px;background:var(--color-primary-600);-webkit-mask:url(assets/ad-logo.png) left center/contain no-repeat;mask:url(assets/ad-logo.png) left center/contain no-repeat"></span>
+              <span style="display:flex;gap:8px;font:500 8px var(--font-body);color:var(--color-ink)"><span>Soluciones</span><span>Industrias</span><span>Casos</span></span>
+              <span style="width:34px;height:14px;border-radius:99px;background:var(--color-primary-600)"></span>
+            </div>
+            <div style="font-size:11px;color:#8A90A6">Estado sólido (miniatura)</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">02</span><b style="font-weight:600">Hero</b></div>
+            <div>100vh, mínimo 720 px; contenedor radio lg (24) con margen de 16 px. Capa primary-900 desde la esquina inferior izquierda.</div>
+            <div><b>Tarjeta flotante</b> rota entre los 5 productos cada 5 s; pausa al pasar el cursor (funcional en esta maqueta). Con <i>prefers-reduced-motion</i> no rota sola.</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid #C9CDD8;padding-top:16px">
+            <b style="font-weight:600">Toda la página</b>
+            <div>Aparición escalonada: fade + subida 16–24 px, 700 ms, ease de entrada, escalonado 60–80 ms entre elementos. Todo movimiento se desactiva con <i>prefers-reduced-motion</i>.</div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border-radius:24px 24px 0 0;padding:16px">
+          <div style="position:relative;height:868px;border-radius:24px;overflow:hidden;background:var(--color-primary-800)">
+            <div style="position:absolute;inset:0"><image-slot id="hero-d" src="assets/hero-anden.png" shape="rect" placeholder="Vista aérea de andén logístico con camiones, luz de día, capa de interfaz"></image-slot></div>
+            <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(35deg,rgba(18,24,56,.92) 0%,rgba(18,24,56,.6) 32%,rgba(18,24,56,0) 66%)"></div>
+            <div style="position:absolute;inset:0 0 auto 0;height:180px;pointer-events:none;background:linear-gradient(to bottom,rgba(18,24,56,.55),rgba(18,24,56,0))"></div>
+
+            <div style="position:absolute;left:0;right:0;top:0;height:var(--nav-height-desktop);padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px;color:#fff">
+              <span role="img" aria-label="Artificial Dynamics" style="display:inline-block;flex:none;width:143px;height:32px;background:#fff;-webkit-mask:url(assets/ad-logo.png) left center/contain no-repeat;mask:url(assets/ad-logo.png) left center/contain no-repeat"></span>
+              <div style="display:flex;gap:32px;font:500 15px var(--font-body)">
+                <span style="display:inline-flex;gap:4px;align-items:center;padding:6px 0">Soluciones<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+                <span style="display:inline-flex;gap:4px;align-items:center;padding:6px 0">Industrias<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+                <span style="padding:6px 0">Casos</span>
+                <span style="padding:6px 0">Nosotros</span>
+                <span style="padding:6px 0">Insights</span>
+              </div>
+              <div style="display:flex;gap:20px;align-items:center">
+                <span style="display:inline-flex;border:1px solid #fff;border-radius:999px;font:600 13px var(--font-body);overflow:hidden"><span style="padding:6px 12px;background:#fff;color:var(--color-primary-600)">ES</span><span style="padding:6px 12px">PT</span></span>
+                <x-import component-from-global-scope="DesignSystem_fcf515.Button" hint-size="130px,44px">Contacto</x-import>
+              </div>
+            </div>
+
+            <div style="position:absolute;left:64px;bottom:64px;max-width:760px;display:flex;flex-direction:column;gap:24px;color:#fff">
+              <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" on-dark="{{ true }}" hint-size="220px,16px">We are future ready.</x-import>
+              <h1 style="margin:0;font:600 var(--text-display)/var(--lh-display) var(--font-display);letter-spacing:-.02em;color:#fff;max-width:13ch;text-wrap:balance">IA de frontera, resultados medibles.</h1>
+              <p style="margin:0;font-size:var(--text-body-l);line-height:var(--lh-body-l);color:#fff;max-width:56ch;text-wrap:pretty">Somos el laboratorio latinoamericano de inteligencia artificial que lleva la IA a la operación de retail, ventas de campo, logística y talento.</p>
+              <div style="display:flex;padding-top:8px">
+                <a href="#" style="display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 22px;border-radius:999px;background:#fff;color:var(--color-primary-600);font:600 15px var(--font-body);transition:background var(--duration-base) var(--ease-standard)" style-hover="background:var(--color-primary-100);color:var(--color-primary-600)">Conoce las soluciones<span style="width:32px;height:32px;border-radius:50%;background:var(--color-accent);color:#fff;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+              </div>
+            </div>
+
+            <div onMouseEnter="{{ heroIn }}" onMouseLeave="{{ heroOut }}" style="position:absolute;right:64px;bottom:64px;width:var(--card-floating-width);background:var(--card-floating-bg);backdrop-filter:blur(var(--blur-card));-webkit-backdrop-filter:blur(var(--blur-card));border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px;color:#fff;display:flex;flex-direction:column">
+              <div style="aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-bottom:12px;position:relative;background:var(--color-primary-700)">
+                <sc-if value="{{ hp.hasThumb }}" hint-placeholder-val="{{ true }}"><img src="{{ hp.thumb }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+                <sc-if value="{{ hp.noThumb }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#46547f 0 14px,#4f5d89 14px 28px);display:grid;place-items:center;font:500 11px var(--font-body);color:#fff;text-align:center;padding:8px">Miniatura 16:9 · {{ hp.name }}</div></sc-if>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+                <img src="{{ hp.logo }}" alt="{{ hp.name }}" style="height:28px;max-width:120px;width:auto;object-fit:contain;object-position:left center;display:block;filter:brightness(0) invert(1)">
+                <span style="font:600 11px/16px var(--font-body);letter-spacing:.04em;color:var(--color-primary-200)">{{ hp.desc }}</span>
+              </div>
+              <p style="margin:0 0 12px;font-size:13px;line-height:18px;color:#fff;min-height:36px">{{ hp.short }}</p>
+              <div style="display:flex;gap:6px;align-items:center">
+                <sc-for list="{{ heroDots }}" as="d" hint-placeholder-count="5">
+                  <span onClick="{{ d.go }}" style="cursor:pointer;height:8px;width:{{ d.w }};border-radius:99px;background:{{ d.bg }};transition:width var(--duration-base) var(--ease-standard)"></span>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03 INTRO + CIFRAS -->
+      <div data-screen-label="03 Introducción y cifras" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:128px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">03</span><b style="font-weight:600">Introducción y cifras</b></div>
+          <div><b>Cifras cuentan de 0 a su valor</b> al entrar en pantalla (1.4 s, ease de entrada; funcional aquí). Con reduced motion aparecen fijas.</div>
+          <div style="color:#8A90A6">Cifras en Display (72/80) como pide el brief; el componente Metric del sistema usa H1, así que la fila se arma con sus mismos tokens y línea divisoria.</div>
+          <div style="color:#8A90A6">“Ver video”: botón terciario con ícono de reproducción en lugar de flecha — <b>variante construida con tokens</b>.</div>
+        </div>
+        <div style="background:#fff;padding:128px 80px 0">
+          <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start">
+            <div style="grid-column:1 / span 6;display:flex;flex-direction:column;gap:16px">
+              <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" hint-size="140px,16px">Quiénes somos</x-import>
+              <h2 style="margin:0;font:600 var(--text-h2)/var(--lh-h2) var(--font-display);letter-spacing:-.01em;color:var(--color-primary-600);max-width:16ch;text-wrap:balance">Más de una década <span style="color:var(--color-primary-300)">convirtiendo datos en decisiones.</span></h2>
+            </div>
+            <div style="grid-column:8 / span 5;display:flex;flex-direction:column;gap:32px;padding-top:32px">
+              <p style="margin:0;font-size:var(--text-body-l);line-height:var(--lh-body-l);color:var(--color-text-2);text-wrap:pretty">Desde México y Brasil, diseñamos plataformas de IA que ya operan en miles de puntos de venta, rutas y equipos de campo. Combinamos investigación de frontera con conocimiento profundo de la operación de nuestros clientes.</p>
+              <div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+                <x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="secondary" hint-size="230px,44px">Conoce las soluciones</x-import>
+                <a href="#" style="display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);color:var(--color-primary-600)"><span style="width:32px;height:32px;border-radius:50%;border:1px solid var(--color-primary-600);display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></span>Ver video</a>
+              </div>
+            </div>
+          </div>
+          <div ref="{{ metricsRefD }}" style="margin-top:96px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px">
+            <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--color-border);padding-top:24px">
+                <div style="font:600 var(--text-display)/var(--lh-display) var(--font-display);letter-spacing:-.02em;color:var(--color-primary-600);font-variant-numeric:tabular-nums">{{ m.v }}</div>
+                <div style="font-size:var(--text-small);line-height:var(--lh-small);color:var(--color-text-2)">{{ m.l }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:20px;display:flex"><x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="80px,24px">Provisional</x-import></div>
+        </div>
+      </div>
+
+      <!-- 04 INDUSTRIAS -->
+      <div data-screen-label="04 Industrias" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:128px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">04</span><b style="font-weight:600">Industrias</b></div>
+          <div>Carrusel que sale del borde derecho; desplazamiento 500 ms, ease estándar (flechas funcionales). Hover de tarjeta: sube 4 px, sombra 1 → 2.</div>
+          <div style="color:#8A90A6">Tarjeta de industria a 400 px de ancho (token 300 px) para que el carrusel desborde como en la referencia.</div>
+        </div>
+        <div style="background:#fff;padding:128px 0 0;overflow:hidden">
+          <div style="padding:0 80px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" hint-size="120px,16px">Industrias</x-import>
+              <h2 style="margin:0;font:600 var(--text-h2)/var(--lh-h2) var(--font-display);letter-spacing:-.01em;color:var(--color-primary-600)">IA aplicada donde ocurre la operación.</h2>
+            </div>
+            <x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="tertiary" hint-size="210px,28px">Ver todas las industrias</x-import>
+          </div>
+          <div style="padding:48px 80px 0">
+            <div style="display:flex;gap:24px;transform:{{ indX }};transition:transform var(--duration-carousel) var(--ease-standard)">
+              <sc-for list="{{ industries }}" as="it" hint-placeholder-count="4">
+                <div style="flex:none;width:400px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;position:relative;box-shadow:var(--shadow-1);transition:all var(--duration-base) var(--ease-standard);background:var(--color-primary-700)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-2)">
+                  <div style="position:absolute;inset:0"><image-slot id="{{ it.idD }}" src="{{ it.src }}" shape="rect" placeholder="{{ it.scene }}"></image-slot></div>
+                  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(18,24,56,.85),rgba(18,24,56,0) 55%)"></div>
+                  <div style="position:absolute;left:24px;right:24px;bottom:24px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;color:#fff;pointer-events:none">
+                    <div style="display:flex;flex-direction:column;gap:4px"><div style="font:600 var(--text-h4)/var(--lh-h4) var(--font-display)">{{ it.name }}</div><div style="font-size:13px;line-height:18px;color:var(--color-primary-100)">{{ it.desc }}</div></div>
+                    <span style="width:44px;height:44px;flex:none;border-radius:50%;background:var(--color-accent);color:#fff;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="padding:32px 80px 0;display:flex;justify-content:flex-end;gap:12px">
+            <x-import component-from-global-scope="DesignSystem_fcf515.IconButton" dir="left" disabled="{{ indAtStart }}" onClick="{{ indPrev }}" hint-size="48px,48px"></x-import>
+            <x-import component-from-global-scope="DesignSystem_fcf515.IconButton" dir="right" disabled="{{ indAtEnd }}" onClick="{{ indNext }}" hint-size="48px,48px"></x-import>
+          </div>
+          <div style="height:128px"></div>
+        </div>
+      </div>
+
+      <!-- 05 CASOS -->
+      <div data-screen-label="05 Casos de éxito" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:96px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">05</span><b style="font-weight:600">Casos de éxito</b></div>
+          <div>Banda #27357B con fotografía de tienda de fondo (opacidad ajustable en Tweaks, 30% por defecto) y degradado azul desde la izquierda para legibilidad. Carrusel apilado de tarjetas de caso: la superior sale y la siguiente sube, 500 ms; puntos centrados entre flechas. Funcional.</div>
+          <div style="color:#8A90A6">Fila de reconocimientos: no existe componente; <b>construida con tokens</b> (ícono de línea + Small blanco).</div>
+        </div>
+        <div style="background:var(--color-primary-600);padding:128px 0 96px;overflow:hidden;color:#fff;position:relative">
+          <img src="assets/casos-bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:{{ csBgOpacity }};pointer-events:none">
+          <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--color-primary-600) 0%,rgba(39,53,123,.92) 38%,rgba(39,53,123,.35) 75%,rgba(39,53,123,.15) 100%)"></div>
+          <div style="position:relative;padding:0 80px;width:860px;display:flex;flex-direction:column;gap:20px">
+            <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" on-dark="{{ true }}" hint-size="150px,16px">Casos de éxito</x-import>
+            <h2 style="margin:0;font:600 var(--text-h2)/var(--lh-h2) var(--font-display);letter-spacing:-.01em;color:#fff">Resultados que se miden.</h2>
+            <p style="margin:0;font-size:var(--text-body-l);line-height:var(--lh-body-l);color:#fff;max-width:56ch;text-wrap:pretty">Cada implementación se mide contra una línea base de la operación del cliente. Estos son algunos de los resultados más recientes.</p>
+          </div>
+          <div style="position:relative;padding:48px 80px 0">
+            <div style="position:relative;width:700px;padding-bottom:40px">
+              <div style="position:absolute;left:0;right:0;top:0;bottom:40px;border-radius:24px;background:var(--color-primary-200);transform:translateY(36px) scale(.88);opacity:.55"></div>
+              <div style="position:absolute;left:0;right:0;top:0;bottom:40px;border-radius:24px;background:var(--color-primary-100);transform:translateY(24px) scale(.92);opacity:.75"></div>
+              <div style="position:absolute;left:0;right:0;top:0;bottom:40px;border-radius:24px;background:#fff;transform:translateY(12px) scale(.96);opacity:.9"></div>
+              <div style="position:relative;z-index:2;display:flex;gap:32px;align-items:stretch;background:#fff;color:var(--color-ink);border-radius:24px;padding:16px 16px 16px 32px;box-shadow:var(--shadow-2);min-height:232px">
+                <div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center;padding:16px 0">
+                  <div style="display:flex;gap:8px"><x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="70px,24px">{{ csCur.t }}</x-import><x-import component-from-global-scope="DesignSystem_fcf515.Tag" hint-size="80px,24px">Provisional</x-import></div>
+                  <div style="font:600 var(--text-h1)/var(--lh-h1) var(--font-display);color:var(--color-primary-600);letter-spacing:-.02em">{{ csCur.m }}</div>
+                  <span style="font-size:var(--text-body);line-height:var(--lh-body);text-wrap:pretty">{{ csCur.c }}</span>
+                  <a href="#" style="font-weight:600;font-size:15px">Ver caso →</a>
+                </div>
+                <div style="position:relative;width:200px;flex:none;border-radius:16px;overflow:hidden;background:var(--color-primary-50)"><div style="position:absolute;inset:0"><image-slot id="{{ csCur.idD }}" src="{{ csCur.src }}" shape="rect" placeholder="Foto del caso"></image-slot></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative;padding:24px 80px 0;width:860px;display:flex;align-items:center;gap:24px">
+            <button onClick="{{ csPrev }}" aria-label="Anterior" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background var(--duration-base) var(--ease-standard)" style-hover="background:rgba(255,255,255,.12)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></button>
+            <div style="flex:1;display:flex;justify-content:center;gap:6px;align-items:center">
+              <sc-for list="{{ csDots }}" as="d" hint-placeholder-count="3">
+                <span onClick="{{ d.go }}" style="cursor:pointer;height:8px;width:{{ d.w }};border-radius:99px;background:{{ d.bgDark }};transition:width var(--duration-base) var(--ease-standard)"></span>
+              </sc-for>
+            </div>
+            <button onClick="{{ csNext }}" aria-label="Siguiente" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background var(--duration-base) var(--ease-standard)" style-hover="background:rgba(255,255,255,.12)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+          </div>
+          <div style="position:relative;margin:64px 80px 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.2);display:flex;gap:48px;font-size:var(--text-small);line-height:var(--lh-small);color:#fff">
+            <span style="display:inline-flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 100-12 6 6 0 000 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"></path></svg>Global AI Solution Innovation Award · Huawei Connect, Shanghái 2023</span>
+            <span style="display:inline-flex;gap:10px;align-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a6 6 0 100-12 6 6 0 000 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"></path></svg>Startup más innovadora de LATAM · Mundo Ejecutivo 2017</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 SOLUCIONES -->
+      <div data-screen-label="06 Soluciones" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:128px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">06</span><b style="font-weight:600">Soluciones</b></div>
+          <div>Bloque dividido radio xl (32). Carrusel apilado: la tarjeta superior sale y la siguiente sube, 500 ms; contador y barra de progreso se actualizan (funcional).</div>
+          <div style="color:#8A90A6">Descripciones largas oficiales del sistema.</div>
+        </div>
+        <div style="background:#fff;padding:128px 80px 0">
+          <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-radius:32px;overflow:hidden;min-height:560px">
+            <div style="grid-column:1 / span 5;margin-right:-12px;background:var(--color-primary-600);color:#fff;padding:64px;display:flex;flex-direction:column;gap:24px;justify-content:center">
+              <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" on-dark="{{ true }}" hint-size="120px,16px">Soluciones</x-import>
+              <h2 style="margin:0;font:600 var(--text-h2)/var(--lh-h2) var(--font-display);letter-spacing:-.01em;color:#fff;text-wrap:balance">Cinco plataformas. Un mismo laboratorio.</h2>
+              <p style="margin:0;font-size:var(--text-body);line-height:var(--lh-body);color:#fff;text-wrap:pretty">Cada plataforma resuelve un reto concreto de la operación y comparte la misma base de investigación y datos.</p>
+              <div style="display:flex;padding-top:8px">
+                <a href="#" style="display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 22px;border-radius:999px;background:#fff;color:var(--color-primary-600);font:600 15px var(--font-body);transition:background var(--duration-base) var(--ease-standard)" style-hover="background:var(--color-primary-100);color:var(--color-primary-600)">Ver todas las soluciones<span style="width:32px;height:32px;border-radius:50%;background:var(--color-accent);color:#fff;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+              </div>
+            </div>
+            <div style="grid-column:6 / span 7;margin-left:-12px;background:var(--color-surface-alt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px">
+              <div style="position:relative;width:var(--card-solution-width);padding-bottom:28px">
+                <div style="position:absolute;inset:0 0 28px 0;border-radius:24px;background:#fff;border:var(--border-card);transform:translateY(26px) scale(.9);opacity:.45"></div>
+                <div style="position:absolute;inset:0 0 28px 0;border-radius:24px;background:#fff;border:var(--border-card);transform:translateY(14px) scale(.95);opacity:.7"></div>
+                <div style="position:relative;z-index:2;border-radius:24px;background:#fff;padding:32px;box-shadow:var(--shadow-2);display:flex;flex-direction:column;gap:14px;min-height:300px">
+                  <img src="{{ sol.logo }}" alt="{{ sol.name }}" style="height:32px;max-width:132px;width:auto;object-fit:contain;object-position:left center;display:block">
+                  <span style="font:600 12px/16px var(--font-body);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-text-3)">{{ sol.desc }}</span>
+                  <p style="margin:0;color:var(--color-ink);font-size:16px;line-height:24px;flex:1;text-wrap:pretty">{{ sol.long }}</p>
+                  <a href="#" style="font-weight:600;font-size:15px;color:var(--color-primary-600)">Conoce {{ sol.name }} →</a>
+                </div>
+              </div>
+              <div style="display:flex;gap:16px;align-items:center;width:var(--card-solution-width);margin-top:16px">
+                <b style="font:600 14px var(--font-body);color:var(--color-ink);min-width:36px">{{ solCount }}</b>
+                <div style="height:4px;border-radius:4px;background:var(--color-primary-100);overflow:hidden;flex:1"><div style="height:100%;width:{{ solW }};background:var(--color-accent);border-radius:4px;transition:width var(--duration-carousel) var(--ease-standard)"></div></div>
+                <x-import component-from-global-scope="DesignSystem_fcf515.IconButton" dir="left" onClick="{{ solPrev }}" hint-size="48px,48px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_fcf515.IconButton" dir="right" onClick="{{ solNext }}" hint-size="48px,48px"></x-import>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 07 INSIGHTS -->
+      <div data-screen-label="07 Insights" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:128px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">07</span><b style="font-weight:600">Insights</b></div>
+          <div>Pestañas: cambio de contenido con fade 400 ms; indicador de 2 px primary-600 (funcional). Destacada 8 columnas + 2 compactas en 4 columnas.</div>
+          <div style="color:#8A90A6">Titulares y fechas provisionales.</div>
+        </div>
+        <div style="background:#fff;padding:128px 80px 0">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" hint-size="100px,16px">Insights</x-import>
+              <h2 style="margin:0;font:600 var(--text-h2)/var(--lh-h2) var(--font-display);letter-spacing:-.01em;color:var(--color-primary-600)">Lo último de Artificial Dynamics.</h2>
+            </div>
+            <div style="display:flex;gap:32px;border-bottom:1px solid var(--color-border);font:500 15px var(--font-body)">
+              <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+                <button onClick="{{ t.go }}" style="background:none;border:0;padding:12px 0;margin-bottom:-1px;cursor:pointer;font:inherit;color:{{ t.color }};border-bottom:2px solid {{ t.line }};transition:color var(--duration-medium) var(--ease-standard)">{{ t.l }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="margin-top:48px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px">
+            <div style="grid-column:1 / span 8;position:relative;border-radius:16px;overflow:hidden;min-height:720px;color:#fff;background:var(--color-primary-700)">
+              <div style="position:absolute;inset:0"><image-slot id="{{ feat.img }}" shape="rect" placeholder="{{ feat.scene }}"></image-slot></div>
+              <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(18,24,56,.9),rgba(18,24,56,0) 60%)"></div>
+              <div style="position:absolute;left:40px;right:40px;bottom:40px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;pointer-events:none">
+                <div style="display:flex;gap:8px"><x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="70px,24px">{{ feat.type }}</x-import><x-import component-from-global-scope="DesignSystem_fcf515.Tag" hint-size="80px,24px">Provisional</x-import></div>
+                <div style="font:600 var(--text-h3)/var(--lh-h3) var(--font-display);max-width:24ch;text-wrap:balance">{{ feat.title }}</div>
+                <div style="font-size:var(--text-small);color:var(--color-primary-200)">{{ feat.date }}</div>
+              </div>
+            </div>
+            <div style="grid-column:9 / span 4;display:flex;flex-direction:column;gap:24px">
+              <sc-for list="{{ side }}" as="n" hint-placeholder-count="2">
+                <div style="display:flex;flex-direction:column;gap:16px;flex:1">
+                  <div style="position:relative;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:var(--color-primary-50)"><div style="position:absolute;inset:0"><image-slot id="{{ n.img }}" shape="rect" placeholder="{{ n.scene }}"></image-slot></div></div>
+                  <div style="display:flex;gap:16px;align-items:flex-start;justify-content:space-between">
+                    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+                      <x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="70px,24px">{{ n.type }}</x-import>
+                      <div style="font:600 var(--text-h4)/var(--lh-h4) var(--font-display);color:var(--color-ink);text-wrap:pretty">{{ n.title }}</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;font-family:var(--font-display);flex:none"><b style="font-size:32px;line-height:1;color:var(--color-primary-600)">{{ n.d }}</b><small style="color:var(--color-text-2);font-size:12px;line-height:14px;text-align:right;margin-top:4px">{{ n.m }}<br>{{ n.y }}</small></div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="margin-top:32px;display:flex;justify-content:flex-end"><x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="tertiary" hint-size="200px,28px">Ver todos los insights</x-import></div>
+          <div style="height:128px"></div>
+        </div>
+      </div>
+
+      <!-- 08 LINKEDIN -->
+      <div data-screen-label="08 LinkedIn" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:96px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">08</span><b style="font-weight:600">LinkedIn</b></div>
+          <div>Superficie alterna. Hover de tarjeta: sube 4 px + sombra 2. Publicaciones con video muestran botón de reproducción.</div>
+        </div>
+        <div style="background:var(--color-surface-alt);padding:96px 80px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:24px">
+            <h3 style="margin:0;font:600 var(--text-h3)/var(--lh-h3) var(--font-display);color:var(--color-primary-600)">Síguenos en LinkedIn</h3>
+            <x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="secondary" hint-size="140px,44px">Ver perfil</x-import>
+          </div>
+          <div style="margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+            <sc-for list="{{ posts }}" as="p" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:12px;padding:16px;background:#fff;border:var(--border-card);border-radius:16px;box-shadow:var(--shadow-1);transition:all var(--duration-base) var(--ease-standard)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-2)">
+                <div style="position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--color-primary-50)">
+                  <div style="position:absolute;inset:0"><image-slot id="{{ p.idD }}" shape="rect" placeholder="{{ p.scene }}"></image-slot></div>
+                  <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--color-primary-600);display:grid;place-items:center;pointer-events:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg></span></sc-if>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;font-size:13px;line-height:16px">
+                  <span style="width:32px;height:32px;border-radius:50%;background:var(--color-primary-600);color:#fff;font:600 11px/32px var(--font-display);text-align:center;flex:none">AD</span>
+                  <div><b style="font-weight:600;color:var(--color-ink)">Artificial Dynamics</b><br><span style="color:var(--color-text-3)">{{ p.time }}</span></div>
+                  <span style="margin-left:auto;color:var(--color-primary-600);display:flex"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"></path></svg></span>
+                </div>
+                <p style="margin:0;font-size:14px;line-height:20px;color:var(--color-ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ p.text }}</p>
+                <a href="#" style="font-weight:600;font-size:14px">Leer más →</a>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- 09 CIERRE -->
+      <div data-screen-label="09 Cierre" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:128px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">09</span><b style="font-weight:600">Cierre</b></div>
+          <div><b>Malla con deriva animada</b>: avance lento de fase, ciclo 25 s, lineal, ≤ 20 fps, solo mientras está en pantalla; opacidad 40% sobre primary-900 (animada aquí). Única malla de la página.</div>
+        </div>
+        <div style="background:var(--color-primary-900);position:relative;overflow:hidden;padding:160px 80px;text-align:center;color:#fff">
+          <div style="position:absolute;inset:0;pointer-events:none">{{ meshD }}</div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:24px">
+            <h2 style="margin:0;font:600 var(--text-display)/var(--lh-display) var(--font-display);letter-spacing:-.02em;color:#fff;max-width:14ch;text-wrap:balance">Llevemos la IA a tu operación.</h2>
+            <p style="margin:0;font-size:var(--text-body-l);line-height:var(--lh-body-l);color:var(--color-primary-200)">Cuéntanos tu reto y te mostramos cómo resolverlo con datos.</p>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:16px">
+              <a href="#" style="display:inline-flex;align-items:center;gap:16px;padding:8px 8px 8px 28px;border-radius:999px;background:#fff;color:var(--color-primary-600);font:600 16px var(--font-body);transition:background var(--duration-base) var(--ease-standard)" style-hover="background:var(--color-primary-100);color:var(--color-primary-600)">Hablemos<span style="width:40px;height:40px;border-radius:50%;background:var(--color-accent);color:#fff;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+              <a href="#" style="display:inline-flex;align-items:center;gap:8px;font:600 15px var(--font-body);color:#fff" style-hover="color:var(--color-primary-100)">Trabaja con nosotros<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 FOOTER -->
+      <div data-screen-label="10 Footer" style="display:grid;grid-template-columns:300px 1440px;column-gap:40px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:80px;font:13px/20px system-ui,sans-serif;color:#3A3F55">
+          <div style="display:flex;gap:8px;align-items:center"><span style="font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">10</span><b style="font-weight:600">Footer</b></div>
+          <div>Footer del sistema sin la fila superior (frase + botón): en esta página la sección de cierre cumple esa función.</div>
+        </div>
+        <div style="background:var(--color-primary-600);color:#fff;padding:80px;border-radius:0 0 24px 24px">
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:32px">
+            <sc-for list="{{ footCols }}" as="col" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column">
+                <h5 style="margin:0 0 12px;font:600 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#fff">{{ col.h }}</h5>
+                <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4"><a href="#" style="color:var(--color-primary-200);font-size:14px;line-height:28px" style-hover="color:#fff">{{ l }}</a></sc-for>
+              </div>
+            </sc-for>
+            <div style="display:flex;flex-direction:column;align-items:flex-start">
+              <h5 style="margin:0 0 12px;font:600 12px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#fff">Contacto</h5>
+              <span style="color:var(--color-primary-200);font-size:14px;line-height:28px">México · Av. Ejemplo 123, CDMX</span>
+              <span style="color:var(--color-primary-200);font-size:14px;line-height:28px">Brasil · Av. Exemplo 456, São Paulo</span>
+              <span style="color:var(--color-primary-200);font-size:14px;line-height:28px">contacto@ejemplo.com</span>
+              <span style="color:var(--color-primary-200);font-size:14px;line-height:28px;margin-bottom:8px">+52 55 0000 0000 · +55 11 0000 0000</span>
+              <x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="80px,24px">Provisional</x-import>
+            </div>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,.2);margin:48px 0 24px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:24px">
+            <span role="img" aria-label="Artificial Dynamics" style="display:inline-block;flex:none;width:143px;height:32px;background:#fff;-webkit-mask:url(assets/ad-logo.png) left center/contain no-repeat;mask:url(assets/ad-logo.png) left center/contain no-repeat"></span>
+            <span style="display:flex;gap:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM22 6l-10 7L2 6"></path></svg></span>
+            <span style="display:flex;gap:24px;font-size:13px;color:var(--color-primary-200)"><span>Términos y condiciones</span><span>Aviso de privacidad</span><span>Código de ética</span></span>
+            <span style="display:inline-flex;border:1px solid #fff;border-radius:999px;font:600 13px var(--font-body);overflow:hidden"><span style="padding:6px 12px;background:#fff;color:var(--color-primary-600)">ES</span><span style="padding:6px 12px">PT</span></span>
+            <span style="font-size:13px;color:var(--color-primary-200)">© 2026 Artificial Dynamics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= MÓVIL ======================= -->
+    <div style="display:flex;flex-direction:column;padding-left:40px">
+      <div style="font:600 12px/16px ui-monospace,Menlo,monospace;color:#5A6178;text-transform:uppercase;letter-spacing:.06em;padding-bottom:12px">Móvil · 390 px</div>
+      <div style="width:390px;background:#fff;border-radius:32px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.06)">
+
+        <!-- M 01-02 -->
+        <div data-screen-label="M 01–02 Navegación y hero" style="position:relative;padding:12px 12px 0">
+          <span style="position:absolute;left:-40px;top:16px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">01</span>
+          <span style="position:absolute;left:-40px;top:220px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">02</span>
+          <div style="position:relative;height:660px;border-radius:24px;overflow:hidden;background:var(--color-primary-800)">
+            <div style="position:absolute;inset:0"><image-slot id="hero-m" src="assets/hero-anden-movil.png" shape="rect" placeholder="Andén logístico, vista aérea"></image-slot></div>
+            <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(18,24,56,.95) 0%,rgba(18,24,56,.7) 45%,rgba(18,24,56,.15) 80%)"></div>
+            <div style="position:absolute;left:0;right:0;top:0;height:var(--nav-height-mobile);padding:0 8px 0 16px;display:flex;align-items:center;justify-content:space-between;color:#fff">
+              <span role="img" aria-label="Artificial Dynamics" style="display:inline-block;width:116px;height:26px;background:#fff;-webkit-mask:url(assets/ad-logo.png) left center/contain no-repeat;mask:url(assets/ad-logo.png) left center/contain no-repeat"></span>
+              <div style="display:flex;gap:4px;align-items:center">
+                <span style="display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border-radius:999px;background:var(--color-primary-600);color:#fff;font:600 14px var(--font-body)">Contacto<span style="width:28px;height:28px;border-radius:50%;background:var(--color-accent);display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></span>
+                <span style="width:44px;height:44px;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></span>
+              </div>
+            </div>
+            <div style="position:absolute;left:20px;right:20px;bottom:28px;display:flex;flex-direction:column;gap:16px;color:#fff">
+              <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" on-dark="{{ true }}" hint-size="200px,16px">We are future ready.</x-import>
+              <h1 style="margin:0;font:600 44px/50px var(--font-display);letter-spacing:-.02em;color:#fff">IA de frontera, resultados medibles.</h1>
+              <p style="margin:0;font-size:17px;line-height:26px;color:#fff">Somos el laboratorio latinoamericano de inteligencia artificial que lleva la IA a la operación de retail, ventas de campo, logística y talento.</p>
+              <div style="display:flex;padding-top:4px">
+                <a href="#" style="display:inline-flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 22px;border-radius:999px;background:#fff;color:var(--color-primary-600);font:600 15px var(--font-body);min-height:48px;width:100%">Conoce las soluciones<span style="width:36px;height:36px;border-radius:50%;background:var(--color-accent);color:#fff;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+              </div>
+            </div>
+          </div>
+          <div style="padding:16px 8px 0">
+            <div style="background:var(--color-primary-900);border-radius:16px;padding:12px;color:#fff;display:flex;gap:12px;align-items:stretch">
+              <div style="width:120px;flex:none;border-radius:10px;overflow:hidden;position:relative;background:var(--color-primary-700)">
+                <sc-if value="{{ hp.hasThumb }}" hint-placeholder-val="{{ true }}"><img src="{{ hp.thumb }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if>
+                <sc-if value="{{ hp.noThumb }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,#46547f 0 14px,#4f5d89 14px 28px);display:grid;place-items:center;font:500 10px var(--font-body);text-align:center;padding:6px">{{ hp.name }}</div></sc-if>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;min-width:0;flex:1">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><img src="{{ hp.logo }}" alt="{{ hp.name }}" style="height:24px;max-width:100px;width:auto;object-fit:contain;object-position:left center;display:block;filter:brightness(0) invert(1)"><span style="font:600 10px/14px var(--font-body);letter-spacing:.04em;color:var(--color-primary-200)">{{ hp.desc }}</span></div>
+                <p style="margin:0;font-size:13px;line-height:18px;flex:1">{{ hp.short }}</p>
+                <div style="display:flex;gap:6px;align-items:center"><sc-for list="{{ heroDots }}" as="d" hint-placeholder-count="5"><span onClick="{{ d.go }}" style="height:8px;width:{{ d.w }};border-radius:99px;background:{{ d.bg }};transition:width var(--duration-base) var(--ease-standard)"></span></sc-for></div>
+              </div>
+            </div>
+            <div style="font:11px/16px system-ui,sans-serif;color:#8A90A6;padding:8px 4px 0">Tarjeta flotante a ancho completo bajo el hero; fondo primary-900 sólido (sin blur fuera de la foto).</div>
+          </div>
+        </div>
+
+        <!-- M 03 -->
+        <div data-screen-label="M 03 Introducción y cifras" style="position:relative;padding:80px 20px 0;display:flex;flex-direction:column;gap:20px">
+          <span style="position:absolute;left:-40px;top:80px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">03</span>
+          <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" hint-size="140px,16px">Quiénes somos</x-import>
+          <h2 style="margin:0;font:600 28px/34px var(--font-display);letter-spacing:-.01em;color:var(--color-primary-600)">Más de una década <span style="color:var(--color-primary-300)">convirtiendo datos en decisiones.</span></h2>
+          <p style="margin:0;font-size:17px;line-height:26px;color:var(--color-text-2)">Desde México y Brasil, diseñamos plataformas de IA que ya operan en miles de puntos de venta, rutas y equipos de campo. Combinamos investigación de frontera con conocimiento profundo de la operación de nuestros clientes.</p>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="secondary" hint-size="230px,44px">Conoce las soluciones</x-import>
+            <a href="#" style="display:inline-flex;align-items:center;gap:10px;font:600 15px var(--font-body);color:var(--color-primary-600);min-height:44px"><span style="width:32px;height:32px;border-radius:50%;border:1px solid var(--color-primary-600);display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg></span>Ver video</a>
+          </div>
+          <div ref="{{ metricsRefM }}" style="display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;padding-top:20px">
+            <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--color-border);padding-top:16px">
+                <div style="font:600 44px/50px var(--font-display);letter-spacing:-.02em;color:var(--color-primary-600);font-variant-numeric:tabular-nums">{{ m.vs }}</div>
+                <div style="font-size:14px;line-height:20px;color:var(--color-text-2)">{{ m.l }}</div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex"><x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="80px,24px">Provisional</x-import></div>
+        </div>
+
+        <!-- M 04 -->
+        <div data-screen-label="M 04 Industrias" style="position:relative;padding:80px 0 0">
+          <span style="position:absolute;left:-40px;top:80px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">04</span>
+          <div style="padding:0 20px;display:flex;flex-direction:column;gap:16px">
+            <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" hint-size="120px,16px">Industrias</x-import>
+            <h2 style="margin:0;font:600 28px/34px var(--font-display);letter-spacing:-.01em;color:var(--color-primary-600)">IA aplicada donde ocurre la operación.</h2>
+          </div>
+          <div style="margin-top:28px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scrollbar-width:none">
+            <sc-for list="{{ industries }}" as="it" hint-placeholder-count="4">
+              <div style="flex:none;width:232px;aspect-ratio:4/5;border-radius:16px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--color-primary-700)">
+                <div style="position:absolute;inset:0"><image-slot id="{{ it.idM }}" src="{{ it.src }}" shape="rect" placeholder="{{ it.name }}"></image-slot></div>
+                <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(18,24,56,.85),rgba(18,24,56,0) 55%)"></div>
+                <div style="position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:10px;align-items:flex-end;justify-content:space-between;color:#fff;pointer-events:none">
+                  <div style="font:600 18px/24px var(--font-display)">{{ it.name }}</div>
+                  <span style="width:44px;height:44px;flex:none;border-radius:50%;background:var(--color-accent);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding:16px 20px 0"><x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="tertiary" hint-size="210px,28px">Ver todas las industrias</x-import></div>
+        </div>
+
+        <!-- M 05 -->
+        <div data-screen-label="M 05 Casos de éxito" style="position:relative;margin-top:80px;background:var(--color-primary-600);color:#fff;padding:64px 0">
+          <span style="position:absolute;left:-40px;top:64px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px;z-index:1">05</span>
+          <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none"><img src="assets/casos-bg.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:{{ csBgOpacity }}"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,53,123,.92) 0%,rgba(39,53,123,.6) 60%,rgba(39,53,123,.92) 100%)"></div></div>
+          <div style="position:relative;padding:0 20px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+            <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" on-dark="{{ true }}" hint-size="150px,16px">Casos de éxito</x-import>
+            <h2 style="margin:0;font:600 28px/34px var(--font-display);letter-spacing:-.01em;color:#fff">Resultados que se miden.</h2>
+            <p style="margin:0;font-size:16px;line-height:24px;color:#fff">Cada implementación se mide contra una línea base de la operación del cliente.</p>
+          </div>
+          <div style="position:relative;margin:28px 20px 0;padding-bottom:32px">
+            <div style="position:absolute;left:0;right:0;top:0;bottom:32px;border-radius:24px;background:var(--color-primary-200);transform:translateY(28px) scale(.88);opacity:.55"></div>
+            <div style="position:absolute;left:0;right:0;top:0;bottom:32px;border-radius:24px;background:var(--color-primary-100);transform:translateY(18px) scale(.92);opacity:.75"></div>
+            <div style="position:absolute;left:0;right:0;top:0;bottom:32px;border-radius:24px;background:#fff;transform:translateY(9px) scale(.96);opacity:.9"></div>
+            <div style="position:relative;z-index:2;background:#fff;color:var(--color-ink);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-2)">
+              <div style="position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--color-primary-50)"><div style="position:absolute;inset:0"><image-slot id="{{ csCur.idM }}" src="{{ csCur.src }}" shape="rect" placeholder="Foto del caso"></image-slot></div></div>
+              <div style="padding:4px 12px 8px;display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+                <div style="display:flex;gap:8px"><x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="70px,24px">{{ csCur.t }}</x-import><x-import component-from-global-scope="DesignSystem_fcf515.Tag" hint-size="80px,24px">Provisional</x-import></div>
+                <b style="font:600 44px/50px var(--font-display);color:var(--color-primary-600);letter-spacing:-.02em">{{ csCur.m }}</b>
+                <span style="font-size:15px;line-height:22px">{{ csCur.c }}</span>
+                <a href="#" style="font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center">Ver caso →</a>
+              </div>
+            </div>
+          </div>
+          <div style="position:relative;padding:16px 20px 0;display:flex;align-items:center;gap:16px">
+            <button onClick="{{ csPrev }}" aria-label="Anterior" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg></button>
+            <div style="flex:1;display:flex;justify-content:center;gap:6px;align-items:center"><sc-for list="{{ csDots }}" as="d" hint-placeholder-count="3"><span onClick="{{ d.go }}" style="height:8px;width:{{ d.w }};border-radius:99px;background:{{ d.bgDark }};transition:width var(--duration-base) var(--ease-standard)"></span></sc-for></div>
+            <button onClick="{{ csNext }}" aria-label="Siguiente" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button>
+          </div>
+          <div style="position:relative;margin:32px 20px 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;gap:14px;font-size:14px;line-height:20px">
+            <span style="display:flex;gap:10px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 15a6 6 0 100-12 6 6 0 000 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"></path></svg>Global AI Solution Innovation Award · Huawei Connect, Shanghái 2023</span>
+            <span style="display:flex;gap:10px;align-items:flex-start"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 15a6 6 0 100-12 6 6 0 000 12zM8.2 13.9L7 23l5-3 5 3-1.2-9.1"></path></svg>Startup más innovadora de LATAM · Mundo Ejecutivo 2017</span>
+          </div>
+        </div>
+
+        <!-- M 06 -->
+        <div data-screen-label="M 06 Soluciones" style="position:relative;padding:80px 20px 0">
+          <span style="position:absolute;left:-40px;top:80px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">06</span>
+          <div style="border-radius:32px;overflow:hidden">
+            <div style="background:var(--color-primary-600);color:#fff;padding:40px 24px;display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+              <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" on-dark="{{ true }}" hint-size="120px,16px">Soluciones</x-import>
+              <h2 style="margin:0;font:600 28px/34px var(--font-display);letter-spacing:-.01em;color:#fff">Cinco plataformas. Un mismo laboratorio.</h2>
+              <p style="margin:0;font-size:16px;line-height:24px;color:#fff">Cada plataforma resuelve un reto concreto de la operación y comparte la misma base de investigación y datos.</p>
+              <a href="#" style="display:inline-flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 22px;border-radius:999px;background:#fff;color:var(--color-primary-600);font:600 15px var(--font-body);min-height:48px;margin-top:8px">Ver todas las soluciones<span style="width:36px;height:36px;border-radius:50%;background:var(--color-accent);color:#fff;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+            </div>
+            <div style="background:var(--color-surface-alt);padding:32px 16px 24px">
+              <div style="position:relative;padding-bottom:24px">
+                <div style="position:absolute;inset:0 0 24px 0;border-radius:24px;background:#fff;border:var(--border-card);transform:translateY(22px) scale(.9);opacity:.45"></div>
+                <div style="position:absolute;inset:0 0 24px 0;border-radius:24px;background:#fff;border:var(--border-card);transform:translateY(12px) scale(.95);opacity:.7"></div>
+                <div style="position:relative;z-index:2;border-radius:24px;background:#fff;padding:24px;box-shadow:var(--shadow-2);display:flex;flex-direction:column;gap:12px;min-height:290px">
+                  <img src="{{ sol.logo }}" alt="{{ sol.name }}" style="height:28px;max-width:120px;width:auto;object-fit:contain;object-position:left center;display:block">
+                  <span style="font:600 12px/16px var(--font-body);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--color-text-3)">{{ sol.desc }}</span>
+                  <p style="margin:0;color:var(--color-ink);font-size:15px;line-height:22px;flex:1">{{ sol.long }}</p>
+                  <a href="#" style="font-weight:600;font-size:15px">Conoce {{ sol.name }} →</a>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+                <b style="font:600 14px var(--font-body);color:var(--color-ink);min-width:36px">{{ solCount }}</b>
+                <div style="height:4px;border-radius:4px;background:var(--color-primary-100);overflow:hidden;flex:1"><div style="height:100%;width:{{ solW }};background:var(--color-accent);border-radius:4px;transition:width var(--duration-carousel) var(--ease-standard)"></div></div>
+                <x-import component-from-global-scope="DesignSystem_fcf515.IconButton" dir="left" onClick="{{ solPrev }}" hint-size="48px,48px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_fcf515.IconButton" dir="right" onClick="{{ solNext }}" hint-size="48px,48px"></x-import>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- M 07 -->
+        <div data-screen-label="M 07 Insights" style="position:relative;padding:80px 20px 0;display:flex;flex-direction:column;gap:20px">
+          <span style="position:absolute;left:-40px;top:80px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">07</span>
+          <x-import component-from-global-scope="DesignSystem_fcf515.Eyebrow" hint-size="100px,16px">Insights</x-import>
+          <h2 style="margin:0;font:600 28px/34px var(--font-display);letter-spacing:-.01em;color:var(--color-primary-600)">Lo último de Artificial Dynamics.</h2>
+          <div style="display:flex;gap:28px;border-bottom:1px solid var(--color-border);font:500 15px var(--font-body);overflow-x:auto;white-space:nowrap">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+              <button onClick="{{ t.go }}" style="background:none;border:0;padding:12px 0;min-height:44px;margin-bottom:-1px;cursor:pointer;font:inherit;color:{{ t.color }};border-bottom:2px solid {{ t.line }}">{{ t.l }}</button>
+            </sc-for>
+          </div>
+          <div style="position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;color:#fff;background:var(--color-primary-700)">
+            <div style="position:absolute;inset:0"><image-slot id="{{ feat.imgM }}" shape="rect" placeholder="{{ feat.scene }}"></image-slot></div>
+            <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(18,24,56,.9),rgba(18,24,56,0) 65%)"></div>
+            <div style="position:absolute;left:20px;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;pointer-events:none">
+              <div style="display:flex;gap:8px"><x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="70px,24px">{{ feat.type }}</x-import><x-import component-from-global-scope="DesignSystem_fcf515.Tag" hint-size="80px,24px">Provisional</x-import></div>
+              <div style="font:600 22px/28px var(--font-display)">{{ feat.title }}</div>
+              <div style="font-size:13px;color:var(--color-primary-200)">{{ feat.date }}</div>
+            </div>
+          </div>
+          <sc-for list="{{ side }}" as="n" hint-placeholder-count="2">
+            <div style="display:flex;gap:14px;align-items:flex-start;padding-bottom:20px;border-bottom:1px solid var(--color-border)">
+              <div style="position:relative;width:112px;flex:none;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--color-primary-50)"><div style="position:absolute;inset:0"><image-slot id="{{ n.imgM }}" shape="rect" placeholder="1:1"></image-slot></div></div>
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-width:0">
+                <x-import component-from-global-scope="DesignSystem_fcf515.Tag" tone="brand" hint-size="70px,24px">{{ n.type }}</x-import>
+                <div style="font:600 17px/24px var(--font-display);color:var(--color-ink)">{{ n.title }}</div>
+                <div style="font-size:13px;color:var(--color-text-2)">{{ n.d }} {{ n.m }} {{ n.y }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <div><x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="tertiary" hint-size="200px,28px">Ver todos los insights</x-import></div>
+        </div>
+
+        <!-- M 08 -->
+        <div data-screen-label="M 08 LinkedIn" style="position:relative;margin-top:80px;background:var(--color-surface-alt);padding:56px 0">
+          <span style="position:absolute;left:-40px;top:56px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">08</span>
+          <div style="padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <h3 style="margin:0;font:600 22px/28px var(--font-display);color:var(--color-primary-600)">Síguenos en LinkedIn</h3>
+          </div>
+          <div style="margin-top:24px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px;scrollbar-width:none">
+            <sc-for list="{{ posts }}" as="p" hint-placeholder-count="4">
+              <div style="flex:none;width:280px;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:16px;background:#fff;border:var(--border-card);border-radius:16px;box-shadow:var(--shadow-1)">
+                <div style="position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--color-primary-50)">
+                  <div style="position:absolute;inset:0"><image-slot id="{{ p.idM }}" shape="rect" placeholder="1:1"></image-slot></div>
+                  <sc-if value="{{ p.video }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--color-primary-600);display:grid;place-items:center;pointer-events:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"></path></svg></span></sc-if>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;font-size:13px;line-height:16px">
+                  <span style="width:32px;height:32px;border-radius:50%;background:var(--color-primary-600);color:#fff;font:600 11px/32px var(--font-display);text-align:center;flex:none">AD</span>
+                  <div><b style="font-weight:600">Artificial Dynamics</b><br><span style="color:var(--color-text-3)">{{ p.time }}</span></div>
+                </div>
+                <p style="margin:0;font-size:14px;line-height:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ p.text }}</p>
+              </div>
+            </sc-for>
+          </div>
+          <div style="padding:16px 20px 0"><x-import component-from-global-scope="DesignSystem_fcf515.Button" variant="secondary" hint-size="140px,44px">Ver perfil</x-import></div>
+        </div>
+
+        <!-- M 09 -->
+        <div data-screen-label="M 09 Cierre" style="position:relative;background:var(--color-primary-900);overflow:visible;padding:96px 20px;text-align:center;color:#fff">
+          <span style="position:absolute;left:-40px;top:96px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">09</span>
+          <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">{{ meshM }}</div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:20px">
+            <h2 style="margin:0;font:600 44px/50px var(--font-display);letter-spacing:-.02em;color:#fff">Llevemos la IA a tu operación.</h2>
+            <p style="margin:0;font-size:16px;line-height:24px;color:var(--color-primary-200)">Cuéntanos tu reto y te mostramos cómo resolverlo con datos.</p>
+            <a href="#" style="display:inline-flex;align-items:center;gap:16px;padding:8px 8px 8px 28px;border-radius:999px;background:#fff;color:var(--color-primary-600);font:600 16px var(--font-body);margin-top:8px">Hablemos<span style="width:40px;height:40px;border-radius:50%;background:var(--color-accent);color:#fff;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span></a>
+            <a href="#" style="display:inline-flex;align-items:center;gap:8px;font:600 15px var(--font-body);color:#fff;min-height:44px">Trabaja con nosotros<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></a>
+          </div>
+        </div>
+
+        <!-- M 10 -->
+        <div data-screen-label="M 10 Footer" style="position:relative;background:var(--color-primary-600);color:#fff;padding:40px 20px;border-radius:0 0 32px 32px">
+          <span style="position:absolute;left:-40px;top:40px;font:600 11px ui-monospace,Menlo,monospace;background:var(--color-primary-600);color:#fff;padding:3px 7px;border-radius:4px">10</span>
+          <sc-for list="{{ footCols }}" as="col" hint-placeholder-count="3">
+            <details open="{{ col.open }}" style="border-top:1px solid rgba(255,255,255,.2);padding:16px 0">
+              <summary style="font:600 14px var(--font-body);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px">{{ col.h }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>
+              <div style="display:flex;flex-direction:column;padding-top:8px"><sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4"><a href="#" style="color:var(--color-primary-200);font-size:14px;line-height:32px">{{ l }}</a></sc-for></div>
+            </details>
+          </sc-for>
+          <details style="border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);padding:16px 0">
+            <summary style="font:600 14px var(--font-body);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px">Contacto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>
+            <div style="display:flex;flex-direction:column;padding-top:8px;font-size:14px;line-height:28px;color:var(--color-primary-200)"><span>México · Av. Ejemplo 123, CDMX</span><span>Brasil · Av. Exemplo 456, São Paulo</span><span>contacto@ejemplo.com</span></div>
+          </details>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:28px;align-items:flex-start">
+            <span role="img" aria-label="Artificial Dynamics" style="display:inline-block;width:143px;height:32px;background:#fff;-webkit-mask:url(assets/ad-logo.png) left center/contain no-repeat;mask:url(assets/ad-logo.png) left center/contain no-repeat"></span>
+            <span style="display:flex;gap:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM22 6l-10 7L2 6"></path></svg></span>
+            <span style="font-size:13px;line-height:20px;color:var(--color-primary-200)">Términos y condiciones · Aviso de privacidad · Código de ética</span>
+            <span style="display:inline-flex;border:1px solid #fff;border-radius:999px;font:600 13px var(--font-body);overflow:hidden"><span style="padding:6px 12px;background:#fff;color:var(--color-primary-600)">ES</span><span style="padding:6px 12px">PT</span></span>
+            <span style="font-size:13px;color:var(--color-primary-200)">© 2026 Artificial Dynamics · Datos de contacto provisionales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;casosBgOpacity&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.3,&quot;min&quot;:0.1,&quot;max&quot;:0.8,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Casos de éxito&quot;}}">
+class Component extends DCLogic {
+  state = { hero: 0, pause: false, ind: 0, cs: 0, sol: 0, tab: 0, p: 0 };
+  metricsRefD = React.createRef();
+  metricsRefM = React.createRef();
+
+  static PR = [
+    { name: 'GoSharp', desc: 'AI — Trade', logo: 'assets/gosharp.png', thumb: 'assets/ind-retail.png', short: 'Toda tu operación de ventas en una vista, con decisiones guiadas por IA.', long: 'Centraliza la operación de ventas en una sola herramienta y apoya la toma de decisiones con un motor de inteligencia artificial.' },
+    { name: 'Kvanto', desc: 'AI — Sales', logo: 'assets/kvanto.png', short: 'Tu fuerza de campo y el punto de venta, monitoreados en tiempo real.', long: 'Ejecución y monitoreo en tiempo real del desempeño de tu fuerza de campo y del punto de venta, con cumplimiento de visitas y comunicación.' },
+    { name: 'Radyus', desc: 'AI — Logistics', logo: 'assets/radyus.png', thumb: 'assets/ind-logistica.png', short: 'Rutas y entregas bajo control, de la base al punto final.', long: 'Asigna rutas al personal, supervisa y controla el estado de las entregas, y garantiza la ejecución desde la base de operaciones hasta el punto final.' },
+    { name: 'VIZ', desc: 'AI Vision', logo: 'assets/viz.png', short: 'El comportamiento del shopper en tienda, analizado en tiempo real.', long: 'Captura y enriquece los datos del shopper y su experiencia en la tienda, y los analiza en tiempo real con redes neuronales para generar insights.' },
+    { name: 'CTRL+', desc: 'RH', logo: 'assets/ctrl.png', short: 'Gestión de personal de promotoría, rápida y verificada.', long: 'Integra las mejores prácticas de gestión de personal de promotoría, con expedientes digitales verificados y contrataciones en tiempo récord.' }
+  ];
+
+  static NEWS = [
+    [
+      { type: 'Noticia', title: 'Visión por computadora en anaquel: de la fotografía a la orden de reposición en minutos', date: '18 sep 2026', scene: '3:2 · Pasillo de supermercado con etiquetas de datos sobre el anaquel' },
+      { type: 'Blog', title: 'Cinco señales de que tu última milla necesita IA', d: '02', m: 'Sep', y: '2026', scene: '3:2 · Camioneta de reparto en ruta' },
+      { type: 'Evento', title: 'Foro de IA aplicada al retail · Ciudad de México', d: '14', m: 'Oct', y: '2026', scene: '3:2 · Escenario de foro' }
+    ],
+    [
+      { type: 'Blog', title: 'Cómo medir el impacto de la IA en la ejecución en tienda', date: '09 sep 2026', scene: '3:2 · Vendedor de campo con tablet' },
+      { type: 'Blog', title: 'Cinco señales de que tu última milla necesita IA', d: '02', m: 'Sep', y: '2026', scene: '3:2 · Camioneta de reparto' },
+      { type: 'Blog', title: 'Modelos de demanda para rutas con alta variabilidad', d: '21', m: 'Ago', y: '2026', scene: '3:2 · Mapa de rutas' }
+    ],
+    [
+      { type: 'Noticia', title: 'Artificial Dynamics amplía su laboratorio en Brasil', date: '25 ago 2026', scene: '3:2 · Equipo de laboratorio trabajando' },
+      { type: 'Noticia', title: 'Radyus estrena optimización de rutas en tiempo real', d: '12', m: 'Ago', y: '2026', scene: '3:2 · Patio de carga' },
+      { type: 'Noticia', title: 'VIZ suma analítica de flujo en espacios públicos', d: '30', m: 'Jul', y: '2026', scene: '3:2 · Centro comercial desde arriba' }
+    ],
+    [
+      { type: 'Evento', title: 'Foro de IA aplicada al retail · Ciudad de México', date: '14 oct 2026', scene: '3:2 · Escenario de foro' },
+      { type: 'Evento', title: 'Webinar: visión por computadora para trade marketing', d: '28', m: 'Oct', y: '2026', scene: '3:2 · Pantalla de webinar' },
+      { type: 'Evento', title: 'Encuentro de logística inteligente · São Paulo', d: '06', m: 'Nov', y: '2026', scene: '3:2 · Andén logístico' }
+    ]
+  ];
+
+  static meshPath(o) {
+    const { w, h, nu, nv, ph, seed, yaw, sc } = o;
+    const c = Math.cos(yaw), s = Math.sin(yaw);
+    const P = (i, j) => {
+      let u = i / nu, v = j / nv;
+      u += .055 * Math.sin(6.283 * (u * 1.4) + seed); v += .07 * Math.sin(6.283 * (v * 1.1) + seed * 1.7);
+      const x = u - .5, y = v - .5;
+      const z = .2 * Math.sin(5.2 * x + 3.1 * y + ph + seed) + .14 * Math.sin(8 * y - 4.4 * x - ph * .7) + .08 * Math.cos(22 * x * y + ph * .5);
+      const X = x * c - y * s, Y = x * s + y * c, f = 1 / (1 + .55 * Y);
+      return (w / 2 + X * w * sc * f).toFixed(1) + ' ' + (h * .55 + Y * h * .9 * f - z * h * 1.2 * f).toFixed(1);
+    };
+    let d = '';
+    for (let i = 0; i <= nu; i++) { d += 'M'; for (let j = 0; j <= nv; j++) d += (j ? 'L' : '') + P(i, j); }
+    for (let j = 0; j <= nv; j++) { d += 'M'; for (let i = 0; i <= nu; i++) d += (i ? 'L' : '') + P(i, j); }
+    return d;
+  }
+
+  static Mesh = class extends React.Component {
+    state = { ph: 0 };
+    componentDidMount() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const t0 = performance.now();
+      this.iv = setInterval(() => this.setState({ ph: (performance.now() - t0) / 25000 * 6.283 }), 66);
+    }
+    componentWillUnmount() { clearInterval(this.iv); }
+    render() {
+      const o = { nu: 34, nv: 22, seed: 2, yaw: .45, sc: 1.5, ...this.props, ph: this.state.ph };
+      const id = 'mg' + this.props.k;
+      return React.createElement('svg', { viewBox: `0 0 ${o.w} ${o.h}`, preserveAspectRatio: 'xMidYMid slice', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: .4 } },
+        React.createElement('defs', null, React.createElement('linearGradient', { id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: o.w, y2: 0 },
+          React.createElement('stop', { offset: 0, stopColor: '#8FC3C4' }), React.createElement('stop', { offset: .3, stopColor: '#9AA6D8' }),
+          React.createElement('stop', { offset: .65, stopColor: '#6474BC' }), React.createElement('stop', { offset: 1, stopColor: '#8FC3C4' }))),
+        React.createElement('path', { d: Component.meshPath(o), fill: 'none', stroke: `url(#${id})`, strokeWidth: .9, strokeLinejoin: 'round' }));
+    }
+  };
+
+  meshD = React.createElement(Component.Mesh, { k: 'd', w: 1440, h: 620 });
+  meshM = React.createElement(Component.Mesh, { k: 'm', w: 390, h: 560, nu: 22, nv: 16, seed: 3 });
+
+  componentDidMount() {
+    this.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.iv = setInterval(() => { if (!this.state.pause && !this.reduce) this.setState(s => ({ hero: (s.hero + 1) % 5 })); }, 5000);
+    const start = () => {
+      if (this.counted) return; this.counted = true;
+      if (this.reduce) return this.setState({ p: 1 });
+      const t0 = performance.now();
+      const f = t => { const k = Math.min(1, (t - t0) / 1400); this.setState({ p: 1 - Math.pow(1 - k, 3) }); if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    };
+    this.io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) start(); }, { threshold: .3 });
+    [this.metricsRefD, this.metricsRefM].forEach(r => r.current && this.io.observe(r.current));
+    this.fb = setTimeout(start, 2500);
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.fb); this.io && this.io.disconnect(); }
+
+  renderVals() {
+    const { hero, ind, cs, sol, tab, p } = this.state;
+    const PR = Component.PR;
+    const h = PR[hero];
+    const dot = (on, dark) => ({ w: on ? '24px' : '8px', bg: on ? 'var(--color-accent)' : 'rgba(255,255,255,.35)', bgDark: on ? 'var(--color-accent)' : 'rgba(255,255,255,.35)' });
+    const n = v => Math.round(v * p);
+    const metrics = [
+      { v: `+${n(10)}`, l: 'años de experiencia' },
+      { v: `+${n(40)}`, l: 'clientes' },
+      { v: `+${n(4)}`, l: 'países' },
+      { v: `+${n(30)} mil`, l: 'usuarios mensuales' }
+    ].map(m => ({ ...m, vs: m.v }));
+    const set = Component.NEWS[tab];
+    const feat = { ...set[0], img: `news-feat-${tab}`, imgM: `news-feat-${tab}-m` };
+    const side = set.slice(1).map((x, i) => ({ ...x, img: `news-${tab}-${i}`, imgM: `news-${tab}-${i}-m` }));
+    const IND = [
+      { name: 'Retail y Trade', desc: 'Ejecución en tienda y anaquel.', src: 'assets/ind-retail.png', scene: 'Vendedor de campo con tablet en pasillo de tienda, gráficas superpuestas' },
+      { name: 'Logística y distribución', desc: 'Rutas, andenes y última milla.', src: 'assets/ind-logistica.png', scene: 'Camionetas de reparto en patio de carga con rutas A, B y C' },
+      { name: 'Ciudades y espacios públicos', desc: 'Flujo y operación urbana.', scene: 'Centro comercial visto desde arriba, flujos de visitantes como líneas de datos, sin rostros' },
+      { name: 'Talento y promotoría', desc: 'Equipos de campo medibles.', scene: 'Equipo de promotoría en tienda revisando su jornada en el celular' }
+    ].map((x, i) => ({ ...x, idD: `ind-${i}-d`, idM: `ind-${i}-m` }));
+    const posts = [
+      { video: true, time: 'hace 2 días', text: 'Así se ve una jornada de reposición guiada por visión por computadora: del anaquel vacío a la orden de surtido en minutos.', scene: '1:1 · Video en tienda' },
+      { video: false, time: 'hace 5 días', text: 'Nuestro equipo de investigación comparte cómo entrenamos modelos de demanda con datos de miles de puntos de venta en la región.', scene: '1:1 · Equipo del laboratorio' },
+      { video: true, time: 'hace 1 semana', text: 'Rutas que se ajustan solas: un recorrido por el centro de operación de Radyus durante un pico de entregas.', scene: '1:1 · Video de centro de operación' },
+      { video: false, time: 'hace 2 semanas', text: 'Estuvimos en el foro de innovación logística en São Paulo hablando de IA aplicada a la última milla.', scene: '1:1 · Foro de logística' }
+    ].map((x, i) => ({ ...x, idD: `li-${i}-d`, idM: `li-${i}-m` }));
+    return {
+      hp: { ...h, hasThumb: !!h.thumb, noThumb: !h.thumb },
+      heroDots: PR.map((_, i) => ({ ...dot(i === hero), go: () => this.setState({ hero: i }) })),
+      heroIn: () => this.setState({ pause: true }),
+      heroOut: () => this.setState({ pause: false }),
+      metrics, metricsRefD: this.metricsRefD, metricsRefM: this.metricsRefM,
+      industries: IND,
+      indX: `translateX(-${ind * 392}px)`,
+      indAtStart: ind === 0, indAtEnd: ind === 1,
+      indPrev: () => this.setState(s => ({ ind: Math.max(0, s.ind - 1) })),
+      indNext: () => this.setState(s => ({ ind: Math.min(1, s.ind + 1) })),
+      cases: [
+        { m: '−42%', t: 'Retail', c: 'Quiebres de inventario en anaquel.' },
+        { m: '+18%', t: 'Logística', c: 'Entregas a tiempo en última milla.' },
+        { m: '−30%', t: 'Talento', c: 'Tiempo de contratación de promotores.' }
+      ],
+      csCur: [
+        { m: '−42%', t: 'Retail', c: 'Quiebres de inventario en anaquel.', src: 'assets/ind-retail.png' },
+        { m: '+18%', t: 'Logística', c: 'Entregas a tiempo en última milla.', src: 'assets/ind-logistica.png' },
+        { m: '−30%', t: 'Talento', c: 'Tiempo de contratación de promotores.' }
+      ].map((x, i) => ({ ...x, idD: `case-${i}-d`, idM: `case-${i}-m` }))[cs],
+      csBgOpacity: this.props.casosBgOpacity ?? 0.3,
+      csDots: [0, 1, 2].map(i => ({ ...dot(i === cs), go: () => this.setState({ cs: i }) })),
+      csPrev: () => this.setState(s => ({ cs: (s.cs + 2) % 3 })),
+      csNext: () => this.setState(s => ({ cs: (s.cs + 1) % 3 })),
+      sol: PR[sol], solCount: `${sol + 1} / 5`, solW: `${(sol + 1) * 20}%`,
+      solPrev: () => this.setState(s => ({ sol: (s.sol + 4) % 5 })),
+      solNext: () => this.setState(s => ({ sol: (s.sol + 1) % 5 })),
+      tabs: ['Todo', 'Blog', 'Noticias', 'Eventos'].map((l, i) => ({ l, color: i === tab ? 'var(--color-primary-600)' : 'var(--color-text-2)', line: i === tab ? 'var(--color-primary-600)' : 'transparent', go: () => this.setState({ tab: i }) })),
+      feat, side, posts,
+      meshD: this.meshD, meshM: this.meshM,
+      footCols: [
+        { h: 'Soluciones', links: PR.map(x => x.name), open: true },
+        { h: 'Industrias', links: ['Retail y Trade', 'Logística y distribución', 'Ciudades y espacios públicos', 'Talento y promotoría'], open: false },
+        { h: 'Compañía', links: ['Nosotros', 'Casos', 'Insights', 'Trabaja con nosotros'], open: false }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

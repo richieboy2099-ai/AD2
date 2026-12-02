@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecosistema AD · scroll v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#27357B; --primary-900:#121838; --primary-50:#EEF0F8;
+  --text:#121838; --text-2:#5B6178; --line:#E3E6EF; --bg:#fff;
+  --ease:cubic-bezier(.2,0,0,1); --enter:cubic-bezier(.16,1,.3,1);
+  --spectrum:linear-gradient(180deg,#6A3FE0 0%,#3A86D4 25%,#5DB760 50%,#E8B931 75%,#E8622A 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+.spacer{height:70vh;display:grid;place-items:center;color:var(--text-2);font-size:14px;background:#F6F7FB}
+
+.eco{position:relative;height:calc(100vh * 5)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.inner{position:relative;max-width:1600px;height:100%;margin:0 auto;padding:0 40px}
+
+/* ---- Nivel 1: medio (atrás) ---- */
+.media-wrap{position:absolute;top:5vh;bottom:5vh;left:36%;right:40px;border-radius:32px;overflow:hidden;background:var(--primary-900);box-shadow:0 40px 80px -40px rgba(18,24,56,.5)}
+.media{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--enter)}
+.media img,.media video{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.4s var(--enter)}
+.media.on{clip-path:inset(0 0 0 0);z-index:2}
+.media.on img,.media.on video{transform:scale(1)}
+.media.out{clip-path:inset(0 0 0 0);z-index:1}
+.media.out img,.media.out video{transform:scale(.95);filter:brightness(.55);transition:transform 1s var(--ease),filter 1s}
+.media .ph{position:absolute;inset:0;display:none;place-items:center;font:700 72px "Plus Jakarta Sans";letter-spacing:.06em;color:rgba(255,255,255,.18);background:var(--phg)}
+.media.noimg .ph{display:grid}
+.media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,24,56,.7),transparent 40%)}
+.hud{position:absolute;right:36px;bottom:32px;z-index:5;color:#fff;text-align:right}
+.hud .p{font:700 30px "Plus Jakarta Sans";letter-spacing:.04em}
+.hud .d{font:500 14px Inter;opacity:.8;margin-top:6px}
+.hud .bar{width:72px;height:3px;border-radius:2px;margin:14px 0 0 auto;transition:background .6s}
+.pips{position:absolute;top:28px;right:28px;z-index:5;display:flex;gap:6px}
+.pips span{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .4s,width .4s var(--enter)}
+.pips span.on{background:#fff;width:40px}
+.swap{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.swap.x{opacity:0;transform:translateY(8px)}
+
+/* ---- Nivel 2: tarjeta de texto (al frente, solapada) ---- */
+.card{position:absolute;left:40px;top:50%;transform:translateY(-50%);width:min(720px,46%);height:min(82vh,820px);
+  background:#fff;border-radius:28px;padding:clamp(40px,5vh,64px) 64px clamp(40px,5vh,64px) 72px;
+  box-shadow:0 40px 90px -40px rgba(18,24,56,.4),0 0 0 1px rgba(18,24,56,.04);z-index:10;display:flex;flex-direction:column}
+.card:before{content:"";position:absolute;left:0;top:40px;bottom:40px;width:5px;border-radius:0 3px 3px 0;background:var(--primary-900)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:600 13px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--primary)}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--primary)}
+h2{font:600 clamp(34px,3.2vw,52px)/1.06 "Plus Jakarta Sans";letter-spacing:-.02em;margin:clamp(16px,2.6vh,28px) 0 clamp(14px,2.2vh,24px)}
+.lead{font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:var(--text-2);max-width:540px}
+
+/* zona de línea de tiempo + plataforma activa */
+.tl{position:relative;flex:1;margin-top:clamp(28px,4.5vh,56px);padding-left:44px;display:flex;flex-direction:column}
+.core{font:600 14px Inter;color:var(--primary);position:relative}
+.core:before{content:"";position:absolute;left:-44px;top:1px;width:16px;height:16px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 5px var(--primary-50)}
+.rail{position:absolute;left:7px;top:46px;bottom:6px;width:2px}
+.rail .track{position:absolute;inset:0;background:var(--line);border-radius:2px}
+.rail .fill{position:absolute;left:0;top:0;width:2px;height:0;border-radius:2px;background:var(--spectrum);background-size:100% var(--full,400px);background-repeat:no-repeat}
+.tick{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:border-color .4s,background .4s,transform .4s var(--enter)}
+.tick.done{border-color:var(--c);background:var(--c)}
+.tick.on{border-color:var(--c);background:#fff;transform:scale(1.5);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 18%,transparent)}
+
+.slides{position:relative;flex:1;margin-top:clamp(24px,4vh,48px)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none}
+.slide>*{opacity:0;transform:translateY(24px);transition:opacity .45s var(--ease),transform .7s var(--enter)}
+.slide.on{pointer-events:auto;opacity:1}
+.slide.on>*{opacity:1;transform:none}
+.slide.on>*:nth-child(2){transition-delay:.06s}.slide.on>*:nth-child(3){transition-delay:.12s}
+.slide.on>*:nth-child(4){transition-delay:.18s}.slide.on>*:nth-child(5){transition-delay:.24s}.slide.on>*:nth-child(6){transition-delay:.3s}
+.slide.out{opacity:1}
+.slide.out>*{opacity:0;transform:translateY(-16px);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.num{font:600 13px Inter;letter-spacing:.12em;color:var(--text-2)}
+.name{font:700 clamp(34px,3vw,48px)/1 "Plus Jakarta Sans";letter-spacing:.02em;margin-top:clamp(10px,1.6vh,16px)}
+.tag{display:flex;align-items:center;gap:12px;margin-top:clamp(10px,1.6vh,14px);font:500 15px Inter;color:var(--text-2)}
+.tag i{width:32px;height:3px;border-radius:2px;background:var(--g)}
+.desc{margin-top:clamp(18px,3vh,32px);font-size:clamp(17px,1.25vw,20px);line-height:1.6;max-width:520px}
+.meta{margin-top:clamp(18px,3vh,32px)}
+.proof{display:flex;align-items:baseline;gap:10px;font:600 15px Inter;color:var(--primary)}
+.proof b{font:700 24px "Plus Jakarta Sans"}
+.conn{margin-top:14px;font-size:14px;color:var(--text-2)}
+.chip{padding:4px 12px;border-radius:999px;background:var(--primary-50);color:var(--primary);font-weight:600;margin-left:8px}
+.pending{margin-top:12px;font-size:13px;color:#B45309}
+.cta{display:inline-block;margin-top:clamp(16px,2.6vh,28px);font:600 16px Inter;color:var(--primary);text-decoration:none}
+
+/* ---- Móvil ---- */
+.mobile{display:none}
+@media (max-width:1000px){
+  .eco{height:auto}.stage{display:none}
+  .mobile{display:block;padding:64px 16px}
+  .mobile h2{font-size:32px}
+  .m-step{margin-top:48px}
+  .m-media{aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:var(--phg)}
+  .m-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .m-card{background:#fff;border-radius:20px;margin:-56px 12px 0;position:relative;padding:28px 24px 24px 28px;box-shadow:0 20px 40px -24px rgba(18,24,56,.35)}
+  .m-card .bar{position:absolute;left:0;top:24px;bottom:24px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+  .m-card .name{font-size:28px}
+  .m-card .desc{font-size:16px;margin-top:14px}
+  .m-card .meta{margin-top:14px}
+}
+@media (max-height:900px) and (min-width:1001px){.lead{display:none}.card{height:86vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="spacer">↓ Haz scroll · sección anterior del home</div>
+
+<section class="eco" id="eco" aria-labelledby="eco-t">
+  <div class="stage">
+    <div class="inner">
+      <div class="media-wrap" id="mw" aria-hidden="true">
+        <div class="pips" id="pips"></div>
+        <div class="hud swap" id="hud"><div class="p" id="hP"></div><div class="d" id="hD"></div><div class="bar" id="hB"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Ecosistema AD</div>
+        <h2 id="eco-t">Cinco plataformas.<br>Una arquitectura.</h2>
+        <p class="lead">Cada plataforma resuelve un frente de tu operación. Todas comparten la misma base de datos e IA: al adoptar una, desbloqueas las demás sin cambiar de proveedor.</p>
+        <div class="tl" id="tl">
+          <div class="core">Datos + IA de AD · una sola arquitectura</div>
+          <div class="rail" id="rail"><div class="track"></div><div class="fill" id="fill"></div></div>
+          <div class="slides" id="slides"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mobile" id="mobile">
+    <div class="eyebrow">Ecosistema AD</div>
+    <h2>Cinco plataformas.<br>Una arquitectura.</h2>
+    <p class="lead">Cada plataforma resuelve un frente de tu operación. Todas comparten la misma base de datos e IA: al adoptar una, desbloqueas las demás sin cambiar de proveedor.</p>
+  </div>
+</section>
+
+<div class="spacer">Siguiente sección del home ↓</div>
+
+<script>
+/* Coloca este archivo en la raíz del sitio (junto a index.html) para que carguen las imágenes.
+   Para video: llena "video" con la ruta .mp4 (mudo, loop) y deja "img" como póster. */
+const P=[
+ {name:"VIZ",tag:"AI — Vision",g:"linear-gradient(90deg,#3DAA6A,#3AA6C4)",
+  desc:"Visión computacional sobre las cámaras IP que ya tienes: flujo, filas, mapas de calor y prevención de pérdidas en tiempo real.",
+  proof:["7","versiones por industria en producción"],conn:"Radyus",cta:"Conoce VIZ →",
+  img:"img/industrias/ciudades.webp",video:""},
+ {name:"KVANTO",tag:"AI — Sales",g:"linear-gradient(90deg,#B5279E,#6A3FE0)",
+  desc:"Tu fuerza de campo y el punto de venta, monitoreados en tiempo real.",
+  proof:null,pending:"Descripción pendiente de confirmar con AD",cta:"Conoce Kvanto →",
+  img:"img/porque/04-medible.webp",video:""},
+ {name:"GOSHARP",tag:"AI — Trade",g:"linear-gradient(90deg,#E8622A,#E8B931,#5DB760,#3A86D4,#6A3FE0)",
+  desc:"Ejecución en punto de venta para consumo masivo y fuerza de campo: Perfect Store, share of shelf y quiebres de inventario.",
+  proof:["+15%","sell-out en SKUs core"],cta:"Conoce GoSharp →",
+  img:"img/industrias/retail-trade.webp",video:""},
+ {name:"RADYUS",tag:"AI — Logistics",g:"linear-gradient(90deg,#2E8B57,#5DB760)",
+  desc:"Ruteo dinámico de última milla y planeación de visitas a escala continental, con torre de control en vivo.",
+  proof:["SAP · Oracle","integración nativa"],conn:"VIZ",cta:"Conoce Radyus →",
+  img:"img/porque/02-operacion.webp",video:""},
+ {name:"CTRL+",tag:"AI — Workforce",g:"linear-gradient(90deg,#3A3F4B,#9AA0AA)",
+  desc:"Recluta, contrata, opera y da de baja a tu fuerza de trabajo de alta rotación en un solo flujo, en varios países.",
+  proof:["150K","candidatos verificados"],cta:"Conoce CTRL+ →",
+  img:"img/porque/03-medida.webp",video:""}
+];
+const DOT=["#6A3FE0","#3A86D4","#5DB760","#E8B931","#E8622A"];
+const N=P.length;
+const slides=document.getElementById("slides"), rail=document.getElementById("rail"), mw=document.getElementById("mw"), pips=document.getElementById("pips"), mob=document.getElementById("mobile");
+const metaHTML=p=>`${p.proof?`<div class="proof"><b>${p.proof[0]}</b>${p.proof[1]}</div>`:""}${p.conn?`<div class="conn">Se conecta con<span class="chip">${p.conn}</span></div>`:""}${p.pending?`<div class="pending">${p.pending}</div>`:""}`;
+
+P.forEach((p,i)=>{
+  // diapositiva de texto (solo se ve la activa)
+  const s=document.createElement("article"); s.className="slide"; s.style.setProperty("--g",p.g);
+  s.innerHTML=`<div class="num">0${i+1} / 0${N}</div><div class="name">${p.name}</div><div class="tag"><i></i>${p.tag}</div>
+    <p class="desc">${p.desc}</p><div class="meta">${metaHTML(p)}</div><a class="cta" href="#">${p.cta}</a>`;
+  slides.appendChild(s); p.slide=s;
+  // marca en la línea
+  const t=document.createElement("span"); t.className="tick"; t.style.setProperty("--c",DOT[i]); t.style.top=`calc(${(i/(N-1))*100}% - 6px)`;
+  t.addEventListener("click",()=>goTo(i)); t.style.cursor="pointer"; t.title=p.name;
+  rail.appendChild(t); p.tick=t;
+  // medio
+  const m=document.createElement("div"); m.className="media"; m.style.setProperty("--phg",p.g);
+  m.innerHTML=(p.video?`<video src="${p.video}" muted loop playsinline preload="metadata" poster="${p.img}"></video>`:`<img src="${p.img}" alt="">`)+`<div class="ph">${p.name}</div>`;
+  const im=m.querySelector("img"); if(im) im.onerror=()=>m.classList.add("noimg");
+  mw.insertBefore(m,mw.firstChild); p.media=m;
+  const pip=document.createElement("span"); pips.appendChild(pip); p.pip=pip;
+  // móvil
+  const ms=document.createElement("div"); ms.className="m-step"; ms.style.setProperty("--c",DOT[i]); ms.style.setProperty("--phg",p.g); ms.style.setProperty("--g",p.g);
+  ms.innerHTML=`<div class="m-media"><img src="${p.img}" alt="" loading="lazy" onerror="this.remove()"></div>
+   <div class="m-card"><span class="bar"></span><div class="num">0${i+1} / 0${N}</div><div class="name">${p.name}</div><div class="tag"><i></i>${p.tag}</div><p class="desc">${p.desc}</p><div class="meta">${metaHTML(p)}</div><a class="cta" href="#">${p.cta}</a></div>`;
+  mob.appendChild(ms);
+});
+
+let cur=-1;
+function activate(i){
+  if(i===cur) return; const prev=cur; cur=i;
+  P.forEach((p,k)=>{
+    p.slide.classList.remove("on","out");
+    if(k===i) p.slide.classList.add("on"); else if(k===prev) p.slide.classList.add("out");
+    p.tick.classList.toggle("on",k===i); p.tick.classList.toggle("done",k<i);
+    p.pip.classList.toggle("on",k===i);
+    p.media.classList.remove("on","out");
+    if(k===i) p.media.classList.add("on"); else if(k===prev) p.media.classList.add("out");
+    const v=p.media.querySelector("video"); if(v){k===i?v.play().catch(()=>{}):v.pause()}
+  });
+  if(prev>=0) setTimeout(()=>{if(P[prev]&&cur!==prev)P[prev].slide.classList.remove("out")},450);
+  const h=document.getElementById("hud"); h.classList.add("x");
+  setTimeout(()=>{hP.textContent=P[i].name;hD.textContent=P[i].tag;hB.style.background=P[i].g;h.classList.remove("x")},250);
+}
+
+/* Un solo origen de verdad: el progreso de scroll de la sección → texto, línea y medio sincronizados */
+const eco=document.getElementById("eco"), fill=document.getElementById("fill");
+function update(){
+  if(innerWidth<=1000) return;
+  const r=eco.getBoundingClientRect(), total=eco.offsetHeight-innerHeight;
+  const pr=Math.min(1,Math.max(0,-r.top/total)), f=pr*N, i=Math.min(N-1,Math.floor(f));
+  activate(i);
+  const H=rail.offsetHeight; fill.style.setProperty("--full",H+"px");
+  // la línea llega a la marca activa y avanza suave hacia la siguiente
+  const seg=H/(N-1), base=i*seg, frac=Math.min(1,(f-i)*1.1);
+  fill.style.height=(i<N-1?base+seg*frac:H)+"px";
+}
+function goTo(i){const total=eco.offsetHeight-innerHeight;scrollTo({top:eco.offsetTop+total*(i+.5)/N,behavior:"smooth"})}
+addEventListener("scroll",update,{passive:true}); addEventListener("resize",update);
+update(); if(cur<0) activate(0);
+</script>
+</body>
+</html>

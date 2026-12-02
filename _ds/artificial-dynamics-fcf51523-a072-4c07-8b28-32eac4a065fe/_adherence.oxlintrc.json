@@ -1,0 +1,339 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/core/**",
+              "components/data/**",
+              "v11.js"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter|Plus Jakarta Sans))/i]",
+        "message": "Font not provided by the design system. Available: Inter, Plus Jakarta Sans."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|arrow|disabled|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, arrow, disabled, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|tertiary)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'tertiary'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:L|M)$/]",
+        "message": "<Button> size must be one of 'L' | 'M'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CaseCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:industry|metric|challenge|cta|key|ref|className|style|children)$/]",
+        "message": "<CaseCard> doesn't accept that prop. Declared props: industry, metric, challenge, cta."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute > JSXIdentifier[name!=/^(?:onDark|children|key|ref|className|style|children)$/]",
+        "message": "<Eyebrow> doesn't accept that prop. Declared props: onDark, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:dir|label|key|ref|className|style|children)$/]",
+        "message": "<IconButton> doesn't accept that prop. Declared props: dir, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IconButton'] > JSXAttribute[name.name='dir'] > Literal[value!=/^(?:left|right)$/]",
+        "message": "<IconButton> dir must be one of 'left' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Metric'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|positive|onDark|key|ref|className|style|children)$/]",
+        "message": "<Metric> doesn't accept that prop. Declared props: value, label, positive, onDark."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionHeading'] > JSXAttribute > JSXIdentifier[name!=/^(?:eyebrow|lead|tail|intro|onDark|key|ref|className|style|children)$/]",
+        "message": "<SectionHeading> doesn't accept that prop. Declared props: eyebrow, lead, tail, intro, onDark."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|children|key|ref|className|style|children)$/]",
+        "message": "<Tag> doesn't accept that prop. Declared props: tone, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:neutral|brand|success)$/]",
+        "message": "<Tag> tone must be one of 'neutral' | 'brand' | 'success'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "CaseCard": {
+        "replaces": []
+      },
+      "Eyebrow": {
+        "replaces": []
+      },
+      "IconButton": {
+        "replaces": []
+      },
+      "Metric": {
+        "replaces": []
+      },
+      "SectionHeading": {
+        "replaces": []
+      },
+      "Tag": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--bg-band",
+      "--bg-emphasis",
+      "--blur-card",
+      "--border-card",
+      "--bp-desktop",
+      "--bp-laptop",
+      "--bp-mobile",
+      "--bp-tablet",
+      "--card-case-width",
+      "--card-exec-width",
+      "--card-floating-bg",
+      "--card-floating-width",
+      "--card-industry-width",
+      "--card-linkedin-width",
+      "--card-news-featured-width",
+      "--card-solution-width",
+      "--color-accent",
+      "--color-border",
+      "--color-error",
+      "--color-focus",
+      "--color-info",
+      "--color-ink",
+      "--color-mesh-end",
+      "--color-on-brand",
+      "--color-primary-100",
+      "--color-primary-200",
+      "--color-primary-300",
+      "--color-primary-400",
+      "--color-primary-50",
+      "--color-primary-500",
+      "--color-primary-600",
+      "--color-primary-700",
+      "--color-primary-800",
+      "--color-primary-900",
+      "--color-success",
+      "--color-surface",
+      "--color-surface-alt",
+      "--color-text-2",
+      "--color-text-3",
+      "--color-warning",
+      "--container-max",
+      "--duration-base",
+      "--duration-carousel",
+      "--duration-fast",
+      "--duration-medium",
+      "--duration-slow",
+      "--ease-enter",
+      "--ease-standard",
+      "--focus-ring",
+      "--font-body",
+      "--font-display",
+      "--grid-columns",
+      "--grid-gutter",
+      "--lh-body",
+      "--lh-body-l",
+      "--lh-caption",
+      "--lh-display",
+      "--lh-h1",
+      "--lh-h2",
+      "--lh-h3",
+      "--lh-h4",
+      "--lh-small",
+      "--margin-desktop",
+      "--margin-mobile",
+      "--margin-tablet",
+      "--measure",
+      "--mesh-cycle",
+      "--mesh-opacity-dark-max",
+      "--mesh-opacity-dark-min",
+      "--mesh-opacity-light-max",
+      "--mesh-opacity-light-min",
+      "--mesh-stroke",
+      "--nav-height-desktop",
+      "--nav-height-mobile",
+      "--radius-lg",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--radius-xl",
+      "--section-gap",
+      "--shadow-1",
+      "--shadow-2",
+      "--space-1",
+      "--space-12",
+      "--space-16",
+      "--space-2",
+      "--space-24",
+      "--space-3",
+      "--space-32",
+      "--space-4",
+      "--space-40",
+      "--space-6",
+      "--space-8",
+      "--tap-target-min",
+      "--text-body",
+      "--text-body-l",
+      "--text-caption",
+      "--text-display",
+      "--text-h1",
+      "--text-h2",
+      "--text-h3",
+      "--text-h4",
+      "--text-small",
+      "--tracking-eyebrow"
+    ],
+    "tokenKinds": {
+      "--color-primary-50": "color",
+      "--color-primary-100": "color",
+      "--color-primary-200": "color",
+      "--color-primary-300": "color",
+      "--color-primary-400": "color",
+      "--color-primary-500": "color",
+      "--color-primary-600": "color",
+      "--color-primary-700": "color",
+      "--color-primary-800": "color",
+      "--color-primary-900": "color",
+      "--color-ink": "color",
+      "--color-text-2": "font",
+      "--color-text-3": "font",
+      "--color-border": "color",
+      "--color-surface": "color",
+      "--color-surface-alt": "color",
+      "--color-accent": "color",
+      "--color-success": "color",
+      "--color-warning": "color",
+      "--color-error": "color",
+      "--color-info": "color",
+      "--color-mesh-end": "color",
+      "--color-on-brand": "color",
+      "--color-focus": "color",
+      "--bg-band": "color",
+      "--bg-emphasis": "color",
+      "--font-display": "font",
+      "--font-body": "font",
+      "--text-display": "font",
+      "--lh-display": "spacing",
+      "--text-h1": "font",
+      "--lh-h1": "spacing",
+      "--text-h2": "font",
+      "--lh-h2": "spacing",
+      "--text-h3": "font",
+      "--lh-h3": "spacing",
+      "--text-h4": "font",
+      "--lh-h4": "spacing",
+      "--text-body-l": "font",
+      "--lh-body-l": "spacing",
+      "--text-body": "font",
+      "--lh-body": "spacing",
+      "--text-small": "font",
+      "--lh-small": "spacing",
+      "--text-caption": "font",
+      "--lh-caption": "spacing",
+      "--tracking-eyebrow": "font",
+      "--measure": "spacing",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-6": "spacing",
+      "--space-8": "spacing",
+      "--space-12": "spacing",
+      "--space-16": "spacing",
+      "--space-24": "spacing",
+      "--space-32": "spacing",
+      "--space-40": "spacing",
+      "--container-max": "spacing",
+      "--grid-columns": "other",
+      "--grid-gutter": "spacing",
+      "--margin-desktop": "spacing",
+      "--margin-tablet": "spacing",
+      "--margin-mobile": "spacing",
+      "--section-gap": "spacing",
+      "--bp-desktop": "spacing",
+      "--bp-laptop": "spacing",
+      "--bp-tablet": "spacing",
+      "--bp-mobile": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-lg": "radius",
+      "--radius-xl": "radius",
+      "--radius-pill": "radius",
+      "--border-card": "color",
+      "--shadow-1": "shadow",
+      "--shadow-2": "shadow",
+      "--focus-ring": "color",
+      "--duration-fast": "other",
+      "--duration-base": "other",
+      "--duration-medium": "other",
+      "--duration-carousel": "other",
+      "--duration-slow": "other",
+      "--ease-standard": "other",
+      "--ease-enter": "other",
+      "--mesh-opacity-light-min": "other",
+      "--mesh-opacity-light-max": "other",
+      "--mesh-opacity-dark-min": "other",
+      "--mesh-opacity-dark-max": "other",
+      "--mesh-stroke": "color",
+      "--mesh-cycle": "other",
+      "--blur-card": "spacing",
+      "--card-floating-bg": "color",
+      "--card-floating-width": "spacing",
+      "--nav-height-desktop": "spacing",
+      "--nav-height-mobile": "spacing",
+      "--card-industry-width": "spacing",
+      "--card-solution-width": "spacing",
+      "--card-case-width": "spacing",
+      "--card-news-featured-width": "spacing",
+      "--card-linkedin-width": "spacing",
+      "--card-exec-width": "spacing",
+      "--tap-target-min": "spacing"
+    },
+    "fontFamilies": [
+      "Inter",
+      "Plus Jakarta Sans"
+    ]
+  }
+}
