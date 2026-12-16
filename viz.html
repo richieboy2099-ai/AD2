@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIZ — Visión computacional | Artificial Dynamics</title>
+  <meta name="description" content="VIZ convierte las cámaras IP que ya tienes en inteligencia de negocio: flujo, filas, mapas de calor y alertas en tiempo real, sin grabar video.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,200;0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@200;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/producto.css">
+</head>
+<body class="page-product">
+  <a class="skip" href="index.html#contenido">Saltar al contenido</a>
+
+  <header class="site-header is-solid">
+    <a class="logo" href="index.html" aria-label="Artificial Dynamics, inicio"><img src="assets/ad-logo.png" alt="Artificial Dynamics"></a>
+    <nav class="nav-desktop" aria-label="Principal">
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-soluciones">
+          Soluciones
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-drop" id="menu-soluciones">
+          <a class="nav-drop__item" href="index.html#soluciones"><img src="assets/gosharp.png" alt=""><span><strong>GoSharp</strong><small>Toda tu operación de ventas en una vista, con decisiones guiadas por IA.</small></span></a>
+          <a class="nav-drop__item" href="index.html#soluciones"><img src="assets/kvanto.png" alt=""><span><strong>Kvanto</strong><small>Tu fuerza de campo y el punto de venta, monitoreados en tiempo real.</small></span></a>
+          <a class="nav-drop__item" href="index.html#soluciones"><img src="assets/radyus.png" alt=""><span><strong>Radyus</strong><small>Rutas y entregas bajo control, de la base al punto final.</small></span></a>
+          <a class="nav-drop__item" href="viz.html" aria-current="page"><img src="assets/viz.png" alt=""><span><strong>VIZ</strong><small>El comportamiento del shopper en tienda, analizado en tiempo real.</small></span></a>
+          <a class="nav-drop__item" href="index.html#soluciones"><img src="assets/ctrl.png" alt=""><span><strong>CTRL+</strong><small>Gestión de personal de promotoría, rápida y verificada.</small></span></a>
+          <a class="nav-drop__all" href="index.html#soluciones">Ver todas las soluciones <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-industrias">
+          Industrias
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <div class="nav-drop nav-drop--narrow" id="menu-industrias">
+          <a class="nav-drop__item" href="index.html#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-6 9 6v11a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg></span><span><strong>Retail y Trade</strong><small>Ejecución en tienda y anaquel.</small></span></a>
+          <a class="nav-drop__item" href="index.html#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5zM7 17a2 2 0 104 0M17 17a2 2 0 104 0"></path></svg></span><span><strong>Logística y distribución</strong><small>Rutas, andenes y última milla.</small></span></a>
+          <a class="nav-drop__item" href="index.html#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"></path></svg></span><span><strong>Ciudades y espacios públicos</strong><small>Flujo y operación urbana.</small></span></a>
+          <a class="nav-drop__item" href="index.html#industrias"><span class="nav-drop__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg></span><span><strong>Talento y promotoría</strong><small>Equipos de campo medibles.</small></span></a>
+          <a class="nav-drop__all" href="index.html#industrias">Ver todas las industrias <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="nav-text" href="index.html#casos">Casos</a>
+      <a class="nav-text" href="index.html#quienes">Nosotros</a>
+      <a class="nav-text" href="index.html#insights">Insights</a>
+      <a class="nav-text" href="#cierre" data-open-contact>Contacto</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang" role="group" aria-label="Idioma">
+        <a href="index.html#inicio" lang="es-MX" class="is-active" aria-current="true">ES</a>
+        <span class="lang__soon" lang="pt-BR" title="Portugués próximamente">PT</span>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Abrir menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="nav-panel" class="nav-panel" hidden>
+    <div class="nav-panel__bar">
+      <span class="logo"><img src="assets/ad-logo.png" alt="Artificial Dynamics"></span>
+      <button class="nav-close" type="button" data-close-menu aria-label="Cerrar menú">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <details class="nav-acc" open>
+      <summary>Soluciones <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <a href="index.html#soluciones">GoSharp</a>
+      <a href="index.html#soluciones">Kvanto</a>
+      <a href="index.html#soluciones">Radyus</a>
+      <a href="viz.html">VIZ</a>
+      <a href="index.html#soluciones">CTRL+</a>
+    </details>
+    <details class="nav-acc">
+      <summary>Industrias <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+      <a href="index.html#industrias">Retail y Trade</a>
+      <a href="index.html#industrias">Logística y distribución</a>
+      <a href="index.html#industrias">Ciudades y espacios públicos</a>
+      <a href="index.html#industrias">Talento y promotoría</a>
+    </details>
+    <div class="nav-panel__links">
+      <a href="index.html#casos">Casos</a>
+      <a href="index.html#quienes">Nosotros</a>
+      <a href="index.html#insights">Insights</a>
+      <a href="#cierre" data-open-contact>Contacto</a>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma">
+      <a href="index.html#inicio" class="is-active" aria-current="true">ES</a>
+      <span class="lang__soon" lang="pt-BR">PT</span>
+    </div>
+  </div>
+
+  <main id="contenido" class="product" style="--acc-a:#3DAA6A;--acc-b:#3AA6C4">
+    <!-- PLANTILLA DE PÁGINA DE PRODUCTO. Para otra solución: copia este archivo, cambia --acc-a y --acc-b arriba,
+         los textos y las imágenes de assets/<producto>/. Basada en el diseño aprobado «VIZ — Página de producto» (Claude Design). -->
+
+    <!-- 1. HERO -->
+    <section class="p-hero" aria-labelledby="p-title">
+      <div class="p-hero__frame">
+        <video class="p-hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/eco-viz.jpg" aria-hidden="true"><source src="assets/eco-viz.mp4" type="video/mp4"></video>
+        <div class="p-hero__veil" aria-hidden="true"></div>
+        <div class="p-hero__grid" aria-hidden="true"></div>
+        <div class="p-hero__copy" data-reveal>
+          <img class="p-hero__logo" src="assets/marquee/viz.svg" alt="VIZ">
+          <h1 id="p-title"><span>Convierte tus cámaras en</span> <span class="p-grad">inteligencia de negocio.</span></h1>
+          <p>Visión computacional sobre la infraestructura que ya tienes: entiende el comportamiento en tus espacios en tiempo real, sin grabar video.</p>
+          <button class="p-btn" type="button" data-open-contact>Agenda una demo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="p-dash" data-reveal>
+          <div class="p-dash__shot"><img src="assets/viz/viz-dashboard.jpg" alt="Dashboard de VIZ: cámara con conteo de personas, aforo y alertas en tiempo real"></div>
+          <div class="p-float p-float--1">
+            <span class="p-float__ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+            <span class="p-float__txt"><small>Alerta</small><strong>Fila en caja 3</strong></span>
+            <span class="p-float__time">ahora</span>
+          </div>
+          <div class="p-float p-float--2">
+            <div class="p-float__row"><span>Aforo actual</span><span class="p-live"><i></i>En vivo</span></div>
+            <div class="p-float__big">68%</div>
+            <div class="p-meter"><span style="width:68%"></span></div>
+          </div>
+          <div class="p-float p-float--3">
+            <div class="p-float__label">Mapa de calor · Zona A</div>
+            <div class="p-heat" aria-hidden="true"><span style="background:color-mix(in srgb,var(--acc-b) 22%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 29%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 36%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 32%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 26%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 22%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 29%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 36%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 29%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 43%,#fff)"></span><span style="background:color-mix(in srgb,#F59E0B 45%,color-mix(in srgb,var(--acc-a) 60%,#fff))"></span><span style="background:#F59E0B"></span><span style="background:color-mix(in srgb,var(--acc-a) 57%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 36%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 43%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 50%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 36%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 50%,#fff)"></span><span style="background:#F59E0B"></span><span style="background:#F59E0B"></span><span style="background:color-mix(in srgb,#F59E0B 45%,color-mix(in srgb,var(--acc-a) 60%,#fff))"></span><span style="background:color-mix(in srgb,var(--acc-a) 43%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 57%,#fff)"></span><span style="background:color-mix(in srgb,#F59E0B 45%,color-mix(in srgb,var(--acc-a) 60%,#fff))"></span><span style="background:color-mix(in srgb,var(--acc-b) 22%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 36%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 50%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 57%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 43%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 29%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-b) 36%,#fff)"></span><span style="background:color-mix(in srgb,var(--acc-a) 43%,#fff)"></span></div>
+          </div>
+          <p class="p-note">Tarjetas flotantes con datos ilustrativos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FRANJA DE CONFIANZA (cifras de AD, las mismas del home) -->
+    <section class="p-trust p-wrap" aria-label="Respaldado por Artificial Dynamics">
+      <p class="p-kicker p-kicker--muted">Respaldado por Artificial Dynamics</p>
+      <div class="p-trust__row">
+        <div><strong>5</strong><span>plataformas en producción</span></div>
+        <div><strong>50+</strong><span>clientes Fortune 500 y Tier 1 LATAM</span></div>
+        <div><strong>8+</strong><span>países</span></div>
+      </div>
+    </section>
+
+    <!-- 3. CAPACIDADES (bento) -->
+    <section class="p-sec p-wrap" aria-labelledby="cap-title">
+      <header class="p-head" data-reveal>
+        <span class="p-kicker">Capacidades</span>
+        <h2 id="cap-title"><span>Todo lo que tus cámaras</span> <span class="p-grad">pueden decirte.</span></h2>
+      </header>
+      <div class="bento" data-reveal-stagger="80">
+        <article class="cap cap--lg" data-reveal>
+          <div class="cap__viz cap__viz--pad" aria-hidden="true">
+            <div class="cap__top"><span>Entradas por hora</span><span class="p-chip">Hora pico</span></div>
+            <div class="p-bars"><span class="" style="height:30%"></span><span class="" style="height:38%"></span><span class="" style="height:44%"></span><span class="" style="height:52%"></span><span class="" style="height:48%"></span><span class="" style="height:60%"></span><span class="is-hi" style="height:72%"></span><span class="is-hi" style="height:66%"></span><span class="" style="height:58%"></span><span class="is-hi" style="height:70%"></span><span class="is-hi" style="height:86%"></span><span class="is-peak" style="height:100%"></span><span class="is-hi" style="height:80%"></span><span class="" style="height:62%"></span></div>
+            <div class="p-axis"><span>09:00</span><span>13:00</span><span>17:00</span><span>21:00</span></div>
+          </div>
+          <div class="cap__foot"><div><h3>Flujo y conversión</h3><p>Entradas, salidas, aforo, horas pico y tasa de captura de fachada.</p></div><a class="cap__go" href="#contacto" data-open-contact aria-label="Más sobre flujo y conversión"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="cap" data-reveal>
+          <div class="cap__viz cap__viz--map" aria-hidden="true">
+            <i class="m-box"></i><i class="m-shelf" style="top:52px"></i><i class="m-shelf" style="top:96px"></i><i class="m-shelf" style="top:140px"></i>
+            <i class="m-spot" style="left:18%;top:28px;width:120px;height:120px;background:radial-gradient(circle,rgba(245,158,11,.55),rgba(245,158,11,0) 70%)"></i>
+            <i class="m-spot" style="right:6%;top:70px;width:110px;height:110px;background:radial-gradient(circle,color-mix(in srgb,var(--acc-b) 55%,transparent),transparent 70%)"></i>
+            <i class="m-spot" style="left:44%;top:100px;width:80px;height:80px;background:radial-gradient(circle,color-mix(in srgb,var(--acc-a) 55%,transparent),transparent 70%)"></i>
+            <div class="m-scale"><span>Frío</span><b></b><span>Caliente</span></div>
+          </div>
+          <div class="cap__foot"><div><h3>Recorrido y mapas de calor</h3><p>Tiempo de permanencia, zonas frías y calientes.</p></div><a class="cap__go" href="#contacto" data-open-contact aria-label="Más sobre recorrido y mapas de calor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="cap" data-reveal>
+          <div class="cap__viz cap__viz--list" aria-hidden="true">
+            <div class="q"><b>Caja 1</b><span class="q__dots"><i></i><i></i></span><small>1 min</small></div>
+            <div class="q"><b>Caja 2</b><span class="q__dots"><i></i><i></i><i></i></span><small>2 min</small></div>
+            <div class="q q--warn"><b>Caja 3</b><span class="q__dots"><i></i><i></i><i></i><i></i><i></i><i></i></span><small>6 min</small></div>
+            <div class="q__tip"><span>Sugerencia</span><em>Abrir caja 4</em></div>
+          </div>
+          <div class="cap__foot"><div><h3>Filas y cajas</h3><p>Tamaño y tiempo de espera, abandono y apertura de cajas.</p></div><a class="cap__go" href="#contacto" data-open-contact aria-label="Más sobre filas y cajas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="cap" data-reveal>
+          <div class="cap__viz cap__viz--list" aria-hidden="true">
+            <div class="lp"><i class="lp__box"></i><span class="lp__tag">Evento</span><span class="lp__nv">Sin video grabado</span></div>
+            <div><div class="lp__t">Permanencia prolongada</div><div class="lp__s">Pasillo 4 · hace 2 min</div></div>
+            <div><span class="p-chip">Evidencia asociada</span></div>
+          </div>
+          <div class="cap__foot"><div><h3>Prevención de pérdidas</h3><p>Permanencias sospechosas y evidencia asociada a cada evento.</p></div><a class="cap__go" href="#contacto" data-open-contact aria-label="Más sobre prevención de pérdidas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="cap" data-reveal>
+          <div class="cap__viz cap__viz--list" aria-hidden="true">
+            <div class="cap__top"><span>Línea 2 · Tarimas</span><small>Turno actual</small></div>
+            <div class="op__n">128</div>
+            <div class="op"><i class="op__belt"></i><span class="op__items"><i></i><i></i><i class="is-on"></i><i></i></span><i class="op__scan"></i></div>
+          </div>
+          <div class="cap__foot"><div><h3>Operación e industria</h3><p>Conteo en línea de producción, tarimas y embarques.</p></div><a class="cap__go" href="#contacto" data-open-contact aria-label="Más sobre operación e industria"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+        <article class="cap cap--lg" data-reveal>
+          <div class="cap__viz cap__viz--pad cap__viz--alerts" aria-hidden="true">
+            <div class="al al--1"><i style="background:#F59E0B"></i><b>Fila en caja 3 supera el umbral</b><small>ahora</small></div>
+            <div class="al al--2"><i style="background:var(--acc-b)"></i><span>Aforo alto en Zona A</span><small>1 min</small></div>
+            <div class="al al--3"><i style="background:var(--acc-a)"></i><span>Embarque confirmado en andén 2</span><small>4 min</small></div>
+          </div>
+          <div class="cap__foot"><div><h3>Alertas en tiempo real</h3><p>Avisos al instante cuando algo requiere atención.</p></div><a class="cap__go" href="#contacto" data-open-contact aria-label="Más sobre alertas en tiempo real"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </article>
+      </div>
+      <p class="p-note p-note--center">Ilustraciones y cifras de las tarjetas: datos ilustrativos.</p>
+    </section>
+
+    <!-- 4. CÓMO FUNCIONA -->
+    <section class="p-sec p-wrap" aria-labelledby="how-title">
+      <header class="p-head" data-reveal><h2 id="how-title"><span>De la cámara</span> <span class="p-grad">a la decisión.</span></h2></header>
+      <div class="steps" data-reveal-stagger="90">
+        <div class="step" data-reveal><span class="step__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><b>01</b><h3>Conecta</h3><p>Usa las cámaras IP que ya tienes.</p></div>
+        <div class="step" data-reveal><span class="step__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><b>02</b><h3>Interpreta</h3><p>La IA analiza el comportamiento en edge o en la nube, sin grabar video.</p></div>
+        <div class="step" data-reveal><span class="step__ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><b>03</b><h3>Decide</h3><p>Indicadores y alertas en tiempo real desde la web.</p></div>
+      </div>
+      <div class="p-shot" data-reveal><video controls playsinline preload="none" poster="assets/viz/viz-video.jpg" aria-label="Video de VIZ: la plataforma en funcionamiento"><source src="assets/viz/viz-video.mp4" type="video/mp4"></video></div>
+    </section>
+
+    <!-- 5. DÓNDE SE APLICA -->
+    <section class="p-sec p-wrap" aria-labelledby="where-title">
+      <header class="p-head" data-reveal><h2 id="where-title"><span>Un mismo motor,</span> <span class="p-grad">cinco entornos.</span></h2></header>
+      <div class="envs" data-reveal-stagger="70">
+        <figure data-reveal><img src="assets/viz/viz-retail.jpg" alt="" loading="lazy"><figcaption>Retail</figcaption></figure>
+        <figure data-reveal><img src="assets/viz/viz-malls.jpg" alt="" loading="lazy"><figcaption>Centros comerciales</figcaption></figure>
+        <figure data-reveal><img src="assets/viz/viz-residenciales.jpg" alt="" loading="lazy"><figcaption>Residenciales</figcaption></figure>
+        <figure data-reveal><img src="assets/viz/viz-ciudades.jpg" alt="" loading="lazy"><figcaption>Ciudades</figcaption></figure>
+        <figure data-reveal><img src="assets/viz/viz-industria.jpg" alt="" loading="lazy"><figcaption>Industria</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 6. ECOSISTEMA -->
+    <section class="p-sec p-wrap" aria-labelledby="eco-title">
+      <header class="p-head" data-reveal><h2 id="eco-title"><span>Parte del ecosistema</span> <span class="p-grad">Artificial Dynamics.</span></h2></header>
+      <div class="integ" data-reveal>
+        <div class="integ__copy">
+          <span class="p-kicker">Integración</span>
+          <h3><span>Se conecta</span> <span class="p-grad">con RADYUS.</span></h3>
+          <p>Confirmación de llegadas y despachos con visión computacional.</p>
+          <a class="p-btn p-btn--ghost" href="index.html#soluciones">Ver integración <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="integ__link" aria-hidden="true">
+          <span class="integ__logo"><img src="assets/marquee/viz.svg" alt=""></span>
+          <span class="integ__line"><i></i></span>
+          <span class="integ__logo"><img src="assets/marquee/radyus.svg" alt=""></span>
+        </div>
+      </div>
+      <div class="sibs" data-reveal-stagger="70">
+        <a class="sib" href="index.html#soluciones" data-reveal><img src="assets/marquee/gosharp.svg" alt="GoSharp"><p>Ejecución en punto de venta para consumo masivo y fuerza de campo: Perfect Store, share of shelf y quiebres de inventario.</p><span>Conocer →</span></a>
+        <a class="sib" href="index.html#soluciones" data-reveal><img src="assets/marquee/kvanto.svg" alt="Kvanto"><p>Forecasting probabilístico y S&amp;OP.</p><span>Conocer →</span></a>
+        <a class="sib" href="index.html#soluciones" data-reveal><img src="assets/marquee/radyus.svg" alt="Radyus"><p>Ruteo dinámico de última milla y planeación de visitas a escala continental, con torre de control en vivo.</p><span>Conocer →</span></a>
+        <a class="sib" href="index.html#soluciones" data-reveal><img src="assets/marquee/ctrl.svg" alt="CTRL+"><p>Recluta, contrata, opera y da de baja a tu fuerza de trabajo de alta rotación en un solo flujo, en varios países.</p><span>Conocer →</span></a>
+      </div>
+    </section>
+    <!-- 7. BANNER FINAL -->
+    <section class="p-sec p-wrap" aria-labelledby="cta-title">
+      <div class="p-cta" data-reveal>
+        <img class="p-cta__bg" src="assets/viz/viz-cta.jpg" alt="" aria-hidden="true" loading="lazy">
+        <div class="p-cta__veil" aria-hidden="true"></div>
+        <div class="p-cta__grid" aria-hidden="true"></div>
+        <div class="p-cta__in">
+          <h2 id="cta-title"><span>Llevemos la IA</span> <span class="p-grad">a tu operación.</span></h2>
+          <button class="p-btn" type="button" data-open-contact>Agenda una demo <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-end" id="cierre">
+    <video class="site-end__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <source src="assets/footer-bg.mp4" type="video/mp4">
+    </video>
+    <div class="site-end__shade" aria-hidden="true"></div>
+    <div class="site-end__inner">
+      <div class="site-end__cta">
+        <h2 data-reveal>Llevemos la IA a tu operación.</h2>
+        <p data-reveal>Cuéntanos tu reto y te mostramos cómo resolverlo con datos.</p>
+        <button class="btn" type="button" data-open-contact style="margin-top: 24px;">
+          Solicitar demo
+          <span class="btn__circle" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+        </button>
+      </div>
+      <hr class="site-end__rule" id="contacto">
+      <div class="footer-grid" data-reveal-stagger="70">
+        <div>
+          <h2>Contacto</h2>
+          <div class="footer-contact">
+            <span>México · Av. Ejemplo 123, CDMX</span>
+            <span>Brasil · Av. Exemplo 456, São Paulo</span>
+            <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+            <span>+52 55 0000 0000 · +55 11 0000 0000</span>
+          </div>
+        </div>
+        <div>
+          <h2>Soluciones</h2>
+          <div class="footer-links">
+            <a href="index.html#soluciones">GoSharp</a>
+            <a href="index.html#soluciones">Kvanto</a>
+            <a href="index.html#soluciones">Radyus</a>
+            <a href="viz.html">VIZ</a>
+            <a href="index.html#soluciones">CTRL+</a>
+          </div>
+        </div>
+        <div>
+          <h2>Industrias</h2>
+          <div class="footer-links">
+            <a href="index.html#industrias">Retail y Trade</a>
+            <a href="index.html#industrias">Logística y distribución</a>
+            <a href="index.html#industrias">Ciudades y espacios públicos</a>
+            <a href="index.html#industrias">Talento y promotoría</a>
+          </div>
+        </div>
+        <div>
+          <h2>Compañía</h2>
+          <div class="footer-links">
+            <a href="index.html#quienes">Nosotros</a>
+            <a href="index.html#casos">Casos</a>
+            <a href="index.html#insights">Insights</a>
+            <a href="#cierre">Trabaja con nosotros</a>
+          </div>
+        </div>
+        <div>
+          <h2>Social</h2>
+          <div class="footer-links">
+            <a href="index.html#linkedin">LinkedIn</a>
+            <a href="mailto:contacto@ejemplo.com">Correo</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-acc">
+        <details open>
+          <summary>Contacto <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <p>México · Av. Ejemplo 123, CDMX</p>
+          <p>Brasil · Av. Exemplo 456, São Paulo</p>
+          <a href="mailto:contacto@ejemplo.com">contacto@ejemplo.com</a>
+        </details>
+        <details>
+          <summary>Soluciones <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <a href="index.html#soluciones">GoSharp</a><a href="index.html#soluciones">Kvanto</a><a href="index.html#soluciones">Radyus</a><a href="viz.html">VIZ</a><a href="index.html#soluciones">CTRL+</a>
+        </details>
+        <details>
+          <summary>Industrias <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <a href="index.html#industrias">Retail y Trade</a><a href="index.html#industrias">Logística y distribución</a><a href="index.html#industrias">Ciudades y espacios públicos</a><a href="index.html#industrias">Talento y promotoría</a>
+        </details>
+        <details>
+          <summary>Compañía <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+          <a href="index.html#quienes">Nosotros</a><a href="index.html#casos">Casos</a><a href="index.html#insights">Insights</a><a href="#cierre">Trabaja con nosotros</a>
+        </details>
+      </div>
+      <div class="footer-base">
+        <span class="footer-copy">© 2026 Artificial Dynamics — Todos los derechos reservados</span>
+        <span class="footer-legal">
+          <a href="#contacto">Términos y condiciones</a>
+          <a href="#contacto">Aviso de privacidad</a>
+          <a href="#contacto">Código de ética</a>
+        </span>
+        <div class="lang" role="group" aria-label="Idioma">
+          <a href="index.html#inicio" class="is-active" aria-current="true">ES</a>
+          <span class="lang__soon" lang="pt-BR">PT</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+  </button>
+
+  <!-- Floating Chatbot -->
+  <div class="chatbot" data-chatbot>
+    <div class="chatbot__panel" id="chatbot-panel" role="dialog" aria-label="Asistente Artificial Dynamics" hidden>
+      <div class="chatbot__head">
+        <div class="chatbot__brand">
+          <span class="chatbot__avatar" aria-hidden="true"><img src="assets/ad-mark.svg" alt=""></span>
+          <div>
+            <strong>Asistente AD</strong>
+            <small>Inteligencia Artificial · LATAM</small>
+          </div>
+        </div>
+        <button class="chatbot__close" type="button" data-chatbot-close aria-label="Cerrar asistente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="chatbot__body" data-chatbot-messages aria-live="polite">
+        <div class="chatbot__msg chatbot__msg--bot">
+          Hola. Soy el asistente de Artificial Dynamics. Puedo orientarte sobre nuestras soluciones de IA, demos y soporte. ¿En qué te ayudo?
+        </div>
+      </div>
+      <div class="chatbot__chips" data-chatbot-chips>
+        <button type="button" data-chat-chip="Solicitar demo">Solicitar demo</button>
+        <button type="button" data-chat-chip="GoSharp">GoSharp</button>
+        <button type="button" data-chat-chip="Kvanto">Kvanto</button>
+        <button type="button" data-chat-chip="Radyus">Radyus</button>
+        <button type="button" data-chat-chip="Hablar con un asesor">Hablar con un asesor</button>
+      </div>
+      <form class="chatbot__form" data-chatbot-form>
+        <input type="text" name="message" placeholder="Escribe tu mensaje..." autocomplete="off" aria-label="Escribe tu mensaje">
+        <button type="submit" aria-label="Enviar mensaje">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+        </button>
+      </form>
+    </div>
+    <button class="chatbot__fab" type="button" data-chatbot-toggle aria-expanded="false" aria-controls="chatbot-panel" aria-label="Abrir asistente de Artificial Dynamics">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path></svg>
+    </button>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="contact-modal" data-contact-modal role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
+    <div class="contact-modal__backdrop" data-contact-close></div>
+    <div class="contact-modal__card">
+      <aside class="contact-modal__aside">
+        <div class="contact-modal__logo">
+          <img src="assets/ad-logo.png" alt="Artificial Dynamics">
+        </div>
+        <h2 id="contact-modal-title">Solicita tu demo</h2>
+        <p class="contact-modal__lead">Cuéntanos sobre tu operación y un especialista se pondrá en contacto contigo en menos de 24 horas.</p>
+        <hr class="contact-modal__rule">
+        <ul class="contact-modal__info">
+          <li>
+            <span class="contact-modal__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg></span>
+            <div>
+              <small>Teléfono</small>
+              <span>+52 55 0000 0000 · +55 11 0000 0000</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-modal__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg></span>
+            <div>
+              <small>Correo</small>
+              <span>contacto@ejemplo.com</span>
+            </div>
+          </li>
+          <li>
+            <span class="contact-modal__ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+            <div>
+              <small>Ubicación</small>
+              <span>México · CDMX<br>Brasil · São Paulo</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+      <div class="contact-modal__main">
+        <button class="contact-modal__close" type="button" data-contact-close aria-label="Cerrar formulario">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+        <form class="contact-form" data-contact-form>
+          <div class="contact-form__grid">
+            <label class="contact-field">
+              <span>Nombre completo</span>
+              <input type="text" name="name" placeholder="Tu nombre completo" required>
+            </label>
+            <label class="contact-field">
+              <span>Empresa / Organización</span>
+              <input type="text" name="company" placeholder="Nombre de tu empresa" required>
+            </label>
+            <label class="contact-field">
+              <span>Correo electrónico</span>
+              <input type="email" name="email" placeholder="tu@empresa.com" required>
+            </label>
+            <label class="contact-field">
+              <span>Teléfono</span>
+              <input type="tel" name="phone" placeholder="+52 (55) 0000-0000">
+            </label>
+          </div>
+          <label class="contact-field contact-field--full">
+            <span>Mensaje <small>(opcional)</small></span>
+            <textarea name="message" rows="4" placeholder="Cuéntanos qué necesitas..."></textarea>
+          </label>
+          <button class="contact-form__submit" type="submit">Enviar solicitud</button>
+        </form>
+        <div class="contact-modal__success" data-contact-success hidden>
+          <span class="contact-modal__check" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+          </span>
+          <h3>¡Solicitud enviada!</h3>
+          <p>Gracias por escribirnos. Un especialista de Artificial Dynamics se pondrá en contacto contigo en menos de 24 horas.</p>
+          <button class="contact-form__submit" type="button" data-contact-close>Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/home.js" defer></script>
+</body>
+</html>

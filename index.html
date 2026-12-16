@@ -29,7 +29,7 @@
           <a class="nav-drop__item" href="#soluciones"><img src="assets/gosharp.png" alt=""><span><strong>GoSharp</strong><small>Toda tu operación de ventas en una vista, con decisiones guiadas por IA.</small></span></a>
           <a class="nav-drop__item" href="#soluciones"><img src="assets/kvanto.png" alt=""><span><strong>Kvanto</strong><small>Tu fuerza de campo y el punto de venta, monitoreados en tiempo real.</small></span></a>
           <a class="nav-drop__item" href="#soluciones"><img src="assets/radyus.png" alt=""><span><strong>Radyus</strong><small>Rutas y entregas bajo control, de la base al punto final.</small></span></a>
-          <a class="nav-drop__item" href="#soluciones"><img src="assets/viz.png" alt=""><span><strong>VIZ</strong><small>El comportamiento del shopper en tienda, analizado en tiempo real.</small></span></a>
+          <a class="nav-drop__item" href="viz.html"><img src="assets/viz.png" alt=""><span><strong>VIZ</strong><small>El comportamiento del shopper en tienda, analizado en tiempo real.</small></span></a>
           <a class="nav-drop__item" href="#soluciones"><img src="assets/ctrl.png" alt=""><span><strong>CTRL+</strong><small>Gestión de personal de promotoría, rápida y verificada.</small></span></a>
           <a class="nav-drop__all" href="#soluciones">Ver todas las soluciones <span aria-hidden="true">→</span></a>
         </div>
@@ -75,7 +75,7 @@
       <a href="#soluciones">GoSharp</a>
       <a href="#soluciones">Kvanto</a>
       <a href="#soluciones">Radyus</a>
-      <a href="#soluciones">VIZ</a>
+      <a href="viz.html">VIZ</a>
       <a href="#soluciones">CTRL+</a>
     </details>
     <details class="nav-acc">
@@ -100,10 +100,10 @@
   <main id="contenido">
     <section class="hero" id="inicio" aria-label="Inicio">
       <div class="hero__frame">
-        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-anden.png" aria-hidden="true">
-          <source src="assets/bg-hero.mp4" type="video/mp4">
+        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/bg-hero-ad.jpg" aria-hidden="true">
+          <source src="assets/bg-hero-ad.mp4" type="video/mp4">
         </video>
-        <img class="hero__poster" src="assets/hero-anden.png" alt="">
+        <img class="hero__poster" src="assets/bg-hero-ad.jpg" alt="">
         <div class="hero__scrim"></div>
         <img class="hero__mark" src="assets/ad-mark.svg" alt="" aria-hidden="true">
         <div class="hero__top"></div>
@@ -235,7 +235,7 @@
                     <div class="eco__proof"><b>7</b>versiones por industria en producción</div>
                     <div class="eco__conn">Se conecta con<span class="eco__chip">Radyus</span></div>
                   </div>
-                  <a class="eco__cta" href="#" aria-disabled="true">Conoce VIZ →</a>
+                  <a class="eco__cta" href="viz.html">Conoce VIZ →</a>
                 </article>
                 <article class="eco__slide" data-eco-slide data-name="KVANTO" data-tag="AI — Sales" data-g="linear-gradient(90deg,#B5279E,#6A3FE0)" style="--g:linear-gradient(90deg,#B5279E,#6A3FE0)" aria-hidden="true">
                   <div class="eco__name">KVANTO</div>
@@ -298,7 +298,7 @@
               <div class="eco__proof"><b>7</b>versiones por industria en producción</div>
               <div class="eco__conn">Se conecta con<span class="eco__chip">Radyus</span></div>
             </div>
-            <a class="eco__cta" href="#" aria-disabled="true">Conoce VIZ →</a>
+            <a class="eco__cta" href="viz.html">Conoce VIZ →</a>
           </div>
         </div>
 
@@ -472,6 +472,61 @@
       </div>
     </section>
 
+    <!-- PREMIOS Y ALIANZAS
+         Material pendiente de AD. Para activarlo basta con guardar los archivos con estos nombres:
+           assets/premios/premio-huawei.jpg      foto del premio (horizontal, 1600x1000 aprox.)
+           assets/premios/alianza-huawei.jpg     imagen de la alianza Huawei Cloud
+           assets/premios/huawei-logo.svg        logo de Huawei (versión blanca)
+           assets/premios/huawei-cloud-logo.svg  logo de Huawei Cloud (versión blanca)
+         Fondo: assets/premios-bg.jpg (toma aérea de ciudad del integrador).
+         Mientras no existan, se ve un recuadro de "pendiente". Los textos marcados PENDIENTE AD son de relleno. -->
+    <section class="awards" id="premios" aria-labelledby="premios-title">
+      <div class="awards__panel">
+        <img class="awards__bg" src="assets/premios-bg.jpg" alt="" aria-hidden="true" loading="lazy">
+        <div class="awards__shade" aria-hidden="true"></div>
+        <header class="awards__head" data-reveal>
+          <p class="eyebrow eyebrow--on-dark">Premios y alianzas</p>
+          <h2 id="premios-title"><span>Alianzas y</span> <span class="text-gradient">reconocimiento global.</span></h2>
+          <!-- PENDIENTE AD: texto de relleno -->
+          <p>Nuestra IA ya opera en campo, y la industria lo reconoce.</p>
+        </header>
+        <div class="awards__grid" data-reveal-stagger="120">
+          <article class="award" data-reveal>
+            <div class="award__media">
+              <img src="assets/premios/premio-huawei.jpg" alt="Premio Huawei Global AI Solution Innovation Award 2026" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+              <span class="award__ph" aria-hidden="true">Foto del premio · la envía AD</span>
+            </div>
+            <div class="award__body">
+              <div class="award__logo">
+                <img src="assets/premios/huawei-logo.svg" alt="Huawei" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+                <span class="award__ph" aria-hidden="true">Logo Huawei</span>
+              </div>
+              <p class="award__kind">Premio · 2026</p>
+              <h3>Global AI Solution Innovation Award</h3>
+              <!-- PENDIENTE AD: texto de relleno -->
+              <p>Reconocimiento de Huawei a soluciones de IA aplicadas con impacto medible en la operación.</p>
+            </div>
+          </article>
+          <article class="award" data-reveal>
+            <div class="award__media">
+              <img src="assets/premios/alianza-huawei.jpg" alt="Alianza Huawei Cloud AI Pioneer Partner" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+              <span class="award__ph" aria-hidden="true">Imagen de la alianza · la envía AD</span>
+            </div>
+            <div class="award__body">
+              <div class="award__logo">
+                <img src="assets/premios/huawei-cloud-logo.svg" alt="Huawei Cloud" loading="lazy" onerror="this.parentNode.classList.add('is-empty');this.remove()">
+                <span class="award__ph" aria-hidden="true">Logo Huawei Cloud</span>
+              </div>
+              <p class="award__kind">Alianza</p>
+              <h3>Huawei Cloud AI Pioneer Partner</h3>
+              <!-- PENDIENTE AD: texto de relleno -->
+              <p>Desplegamos nuestras plataformas sobre la infraestructura de Huawei Cloud en Latinoamérica.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="why" id="casos" aria-labelledby="oportunidad-title">
       <header class="why__head" data-reveal>
         <p class="eyebrow">La oportunidad</p>
@@ -615,7 +670,7 @@
             <a href="#soluciones">GoSharp</a>
             <a href="#soluciones">Kvanto</a>
             <a href="#soluciones">Radyus</a>
-            <a href="#soluciones">VIZ</a>
+            <a href="viz.html">VIZ</a>
             <a href="#soluciones">CTRL+</a>
           </div>
         </div>
@@ -654,7 +709,7 @@
         </details>
         <details>
           <summary>Soluciones <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
-          <a href="#soluciones">GoSharp</a><a href="#soluciones">Kvanto</a><a href="#soluciones">Radyus</a><a href="#soluciones">VIZ</a><a href="#soluciones">CTRL+</a>
+          <a href="#soluciones">GoSharp</a><a href="#soluciones">Kvanto</a><a href="#soluciones">Radyus</a><a href="viz.html">VIZ</a><a href="#soluciones">CTRL+</a>
         </details>
         <details>
           <summary>Industrias <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>

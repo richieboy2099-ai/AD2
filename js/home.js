@@ -356,6 +356,11 @@
       img.src = encodeURI("img/customers/" + item.file);
       img.alt = item.alt;
       img.loading = "lazy";
+      const setShape = () => {
+        const r = img.naturalWidth / (img.naturalHeight || 1);
+        img.dataset.shape = r < 1.4 ? "square" : r > 3.6 ? "wide" : "mid";
+      };
+      if (img.complete && img.naturalWidth) setShape(); else img.addEventListener("load", setShape, { once: true });
       li.appendChild(img);
       frag.appendChild(li);
     });
