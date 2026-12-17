@@ -102,6 +102,30 @@
 .p-heat { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
 .p-heat span { aspect-ratio: 1; border-radius: 3px; }
 
+/* Hero con los colores del logo del producto (--brand-1/2/3 y --brand-text en <main>) */
+.p-hero--brand .p-hero__frame {
+  background: var(--brand-1);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.p-hero--brand .p-hero__video { opacity: 0.4; filter: saturate(0.4) contrast(1.05); mix-blend-mode: luminosity; }
+.p-hero--brand .p-hero__veil {
+  opacity: 0.86;
+  background:
+    radial-gradient(60% 70% at 85% 10%, color-mix(in srgb, var(--brand-3) 70%, transparent) 0%, transparent 65%),
+    radial-gradient(55% 60% at 10% 85%, color-mix(in srgb, var(--brand-2) 75%, transparent) 0%, transparent 65%),
+    linear-gradient(140deg, var(--brand-1) 0%, var(--brand-2) 52%, var(--brand-3) 100%);
+}
+.p-hero--brand .p-hero__grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+.p-hero--brand h1 { color: #fff; }
+.p-hero--brand h1 .p-grad { background: var(--brand-text); -webkit-background-clip: text; background-clip: text; }
+.p-hero--brand .p-hero__copy > p { color: rgba(255, 255, 255, 0.86); }
+.p-hero--brand .p-hero__logo { filter: brightness(0) invert(1); }
+.p-hero--brand .p-btn { background: #fff; color: var(--brand-1); box-shadow: 0 10px 28px rgba(2, 10, 16, 0.28); }
+.p-hero--brand .p-btn:hover { color: var(--brand-1); }
+.p-hero--brand .p-dash__shot { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 40px 80px -24px rgba(2, 10, 16, 0.45); }
+
 /* 2. Franja de confianza */
 .p-trust { padding-top: 236px; }
 .p-trust__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -255,6 +279,9 @@
   .p-wrap { padding-left: 16px; padding-right: 16px; }
   .integ { flex-direction: column; align-items: stretch; padding: 28px 20px; gap: 28px; }
   .integ__copy, .integ__link { flex: none; }
+}
+@media (max-width: 760px) {
+  .p-hero--brand .p-note { color: rgba(255, 255, 255, 0.7); }
 }
 @media (prefers-reduced-motion: reduce) {
   .p-btn, .sib, .cap__go { transition: none; }
